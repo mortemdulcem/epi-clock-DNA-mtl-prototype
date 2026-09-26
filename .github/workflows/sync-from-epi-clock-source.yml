@@ -1,0 +1,26 @@
+name: Sync target main to source main
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch source commit and force-update target main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="mortemdulcem/epi-clock-prototype"
+          TARGET_REPO="mortemdulcem/epi-clock-DNA-mtl-prototype"
+          SOURCE_SHA="b5f3989f9ffca0b006e8e00ded2517da44801a03"
+          git init sync
+          cd sync
+          git remote add source "https://github.com/${SOURCE_REPO}.git"
+          git remote add target "https://x-access-token:${GH_TOKEN}@github.com/${TARGET_REPO}.git"
+          git fetch --no-tags source "${SOURCE_SHA}"
+          git push --force target "${SOURCE_SHA}:refs/heads/main"
