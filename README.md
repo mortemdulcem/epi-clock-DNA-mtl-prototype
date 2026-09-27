@@ -11,6 +11,12 @@ aracı olarak tasarlanmıştır.
 > Adli Tıp Kliniği; Hacettepe Üniversitesi, Yazılım Mühendisliği Yüksek Lisans
 > Programı. ORCID 0009-0004-2874-4594
 
+![son güncelleme](https://img.shields.io/badge/son%20g%C3%BCncelleme-27.09.2026-1C6FB0)
+![modül](https://img.shields.io/badge/mod%C3%BCl-102-0B3C5D)
+![kapsam](https://img.shields.io/badge/KA%20kapsam%C4%B1-12%2F12-1B998B)
+
+**Son güncelleme: 27 Eylül 2026**
+
 ## Depo yapısı
 
 | Dizin | İçerik |
