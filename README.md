@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/epiclock_banner.gif" alt="EPiClock v4.0 — DNA metilasyon saatleriyle bağımlılıkta epigenetik yaş ivmelenmesi ve madde saptama platformu" width="100%">
+</p>
+
 # EPiClock v4.0
 
 DNA metilasyonuna dayalı epigenetik yaş ivmelenmesi ve madde kullanımı saptama
