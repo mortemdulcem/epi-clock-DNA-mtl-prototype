@@ -1,0 +1,42 @@
+pubmed:
+  email: "drnurcandenlibayir@gmail.com"  # NCBI requires email
+  api_key: null  # Optional: Get from NCBI for higher rate limits
+  queries:
+    - term: "(DNA methylation[Title/Abstract]) AND (addiction[Title/Abstract] OR substance abuse[Title/Abstract])"
+      retmax: 200
+    - term: "(epigenetic clock[Title/Abstract]) AND (substance use[Title/Abstract])"
+      retmax: 100
+    - term: "(methylation age[Title/Abstract]) AND (drug abuse[Title/Abstract])"
+      retmax: 100
+  date_range:
+    start: "2015/01/01"
+    end: "2024/12/31"
+
+geo:
+  datasets:
+    # Addiction-related methylation studies
+    - accession: "GSE42861"
+      title: "DNA methylation in addiction"
+      platform: "GPL13534"
+    - accession: "GSE50660" 
+      title: "Brain methylation data"
+      platform: "GPL8490"
+    - accession: "GSE87571"
+      title: "Alcohol use disorder methylation"
+      platform: "GPL21145"
+  
+arrayexpress:
+  experiments:
+    - accession: "E-GEOD-42861"
+    - accession: "E-GEOD-50660"
+
+reference_clocks:
+  horvath:
+    doi: "10.1186/gb-2013-14-10-r115"
+    cpg_sites_url: "https://example.com/horvath_cpgs.csv"
+  hannum:
+    doi: "10.1016/j.molcel.2012.10.016"  
+    cpg_sites_url: "https://example.com/hannum_cpgs.csv"
+  grimAge:
+    doi: "10.1111/acel.13028"
+    cpg_sites_url: "https://example.com/grimAge_cpgs.csv"
