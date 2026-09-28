@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-forensic_coverage.accurate_mass  (KA-04)
-========================================
+forensic_coverage.accurate_mass
+===============================
 Molekul formulunden dogru kutle, adduct m/z ve izotop zarfi hesaplar.
 
 Amac: referans standardi bulunmayan bir varyantin yuksek cozunurluklu kutle
