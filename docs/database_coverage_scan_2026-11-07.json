@@ -11,8 +11,24 @@
     "cg15973234 KIAA1199"
    ]
   },
-  "Alcohol consumption": "yanit var, sunucu yaniti 1,7 MB'ta kesti (tam sayim yok)",
-  "Smoking": "yanit var, sunucu yaniti 1,5 MB'ta kesti (tam sayim yok)",
+  "Alcohol consumption": {
+   "studies": 6,
+   "ok": 6,
+   "rows": 2970,
+   "incomplete": 1,
+   "nmax": 5606,
+   "p7_cpg": 460,
+   "blood": 5
+  },
+  "Smoking": {
+   "studies": 19,
+   "ok": 19,
+   "rows": 16373,
+   "incomplete": 3,
+   "nmax": 9389,
+   "p7_cpg": 9594,
+   "blood": 17
+  },
   "bos dondu": [
    "Cocaine",
    "Heroin",
@@ -27,6 +43,12 @@
    "Benzodiazepine",
    "Injection drug use",
    "Substance use disorder"
+  ],
+  "not_complete_studies": [
+   "27651444",
+   "31536415",
+   "31789449",
+   "33593402"
   ]
  },
  "PGC-SUD": "sud2020-op, sud2020-cud, sud2019-alcuse, sud2018-alc: GWAS ozet istatistikleri (metilasyon degil)",
@@ -80,6 +102,7 @@
    "cpic": false
   }
  },
- "EWAS Atlas": "ana sayfa erisilebilir (200); madde aramasi yapilmadi (arama uc noktasi 404)",
- "MethBank": "ana sayfa erisilebilir (200); madde aramasi yapilmadi"
+ "EWAS Atlas": "ana sayfa 200; denenen alt sayfalar (api, browse, download, trait, statistics, search) 404; madde bazlı sorgu yapılamadı",
+ "MethBank": "ana sayfa ve arama sayfası 200; arama her anahtar kelimede aynı 49.262 baytlık sayfayı döndürdü (sonuçlar dinamik yükleniyor); madde bazlı sorgu yapılamadı",
+ "NIDA-CGS": "alan adı izin listesinde değil; başvuru/dbGaP gerektiren kaynak; taranmadı"
 }
