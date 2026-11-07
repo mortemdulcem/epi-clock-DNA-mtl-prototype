@@ -102,7 +102,640 @@
    "cpic": false
   }
  },
- "EWAS Atlas": "ana sayfa 200; denenen alt sayfalar (api, browse, download, trait, statistics, search) 404; madde bazlı sorgu yapılamadı",
- "MethBank": "ana sayfa ve arama sayfası 200; arama her anahtar kelimede aynı 49.262 baytlık sayfayı döndürdü (sonuçlar dinamik yükleniyor); madde bazlı sorgu yapılamadı",
+ "EWAS Atlas": {
+  "toplam_iliski": 1090441,
+  "toplam_ozellik": 933,
+  "uc_nokta": "/ewas/unified_search?term=",
+  "madde_ozellikleri": [
+   "Cannabis use",
+   "Neonatal Opioid Withdrawal Syndrome (NOWS)",
+   "acute opioid intoxication",
+   "age started smoking in former smokers",
+   "alcohol consumption",
+   "alcohol dependence",
+   "alcohol treatment",
+   "alcohol use disorder (AUD)",
+   "cannabis exposure",
+   "cigarette smoking",
+   "cocaine and crack dependents",
+   "current smoking",
+   "fetal alcohol spectrum disorder (FASD)",
+   "former smoking",
+   "maternal alcohol consumption",
+   "maternal smoking",
+   "newborn birthweight with maternal smoking",
+   "nicotine metabolite 3-Hydroxycotinine",
+   "nicotine metabolite cotinine",
+   "nicotine metabolite norcotinine",
+   "opioid dependence (OD)",
+   "pack-years of smoking",
+   "past tobacco smoking",
+   "paternal smoking",
+   "persistant cocaine use",
+   "predispose for substance use",
+   "smoking",
+   "smoking (electronic cigarettes)",
+   "smoking cessation",
+   "smoking initiation",
+   "smoking quantity",
+   "smoking status: never",
+   "smoking-associated colorectal carcinogenesis",
+   "substance-use risk",
+   "urinary nicotine equivalents"
+  ],
+  "bos": [
+   "heroin",
+   "opiate",
+   "methadone",
+   "fentanyl",
+   "methamphetamine",
+   "amphetamine",
+   "marijuana",
+   "THC",
+   "ketamine",
+   "MDMA",
+   "ecstasy",
+   "benzodiazepine",
+   "LSD",
+   "psilocybin",
+   "synthetic cannabinoid",
+   "cathinone",
+   "inhalant",
+   "drug abuse",
+   "addiction",
+   "injection drug"
+  ]
+ },
+ "MethBank": {
+  "uc_nokta": "/methbank/api/search/?term=",
+  "sonuc": {
+   "cocaine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 1,
+    "publications": 1,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 1,
+     "publications": 1
+    }
+   },
+   "crack": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "heroin": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "opioid": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 1,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 1
+    }
+   },
+   "opiate": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "methadone": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "fentanyl": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "methamphetamine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "amphetamine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "cannabis": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 5,
+    "publications": 4,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 7,
+     "publications": 4
+    }
+   },
+   "marijuana": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "THC": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 2,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 2
+    }
+   },
+   "alcohol": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 1,
+    "publications": 2,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 1,
+     "publications": 2
+    }
+   },
+   "smoking": {
+    "projects": 1,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 2,
+    "publications": 5,
+    "_proj_titles": [
+     "Pleiotropic Analysis of Lung Cancer and Blood Triglycerides"
+    ],
+    "_totals": {
+     "projects": 1,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 2,
+     "publications": 14
+    }
+   },
+   "nicotine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 1,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 1
+    }
+   },
+   "tobacco": {
+    "projects": 1,
+    "species": 0,
+    "genes": 0,
+    "tools": 1,
+    "samples": 0,
+    "curations": 2,
+    "publications": 5,
+    "_proj_titles": [
+     "Genome-wide Methylation in Cordblood CD4+ Cells from Newborns Exposed vs. Unexpo"
+    ],
+    "_totals": {
+     "projects": 1,
+     "species": 0,
+     "genes": 0,
+     "tools": 1,
+     "samples": 0,
+     "curations": 2,
+     "publications": 5
+    }
+   },
+   "ketamine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "MDMA": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "ecstasy": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "benzodiazepine": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "LSD": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 2,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 2
+    }
+   },
+   "psilocybin": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "synthetic cannabinoid": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 2,
+    "publications": 5,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 2,
+     "publications": 7
+    }
+   },
+   "cathinone": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "inhalant": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 0,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 0
+    }
+   },
+   "substance": {
+    "projects": 1,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 5,
+    "curations": 0,
+    "publications": 1,
+    "_proj_titles": [
+     "UCSD Human Reference Epigenome Mapping Project"
+    ],
+    "_totals": {
+     "projects": 1,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 14,
+     "curations": 0,
+     "publications": 1
+    }
+   },
+   "drug abuse": {
+    "projects": 4,
+    "species": 0,
+    "genes": 0,
+    "tools": 2,
+    "samples": 5,
+    "curations": 1,
+    "publications": 5,
+    "_proj_titles": [
+     "UCSD Human Reference Epigenome Mapping Project",
+     "Reversible epigenetic alterations mediate PSMA expression heterogeneity in advan",
+     "Transcriptome and Bisulfite sequencing of drug treated breast cancer cell lines",
+     "WGBS of control and DAC-treated tumor tissue from PDX model"
+    ],
+    "_totals": {
+     "projects": 4,
+     "species": 0,
+     "genes": 0,
+     "tools": 2,
+     "samples": 16,
+     "curations": 1,
+     "publications": 18
+    }
+   },
+   "addiction": {
+    "projects": 0,
+    "species": 0,
+    "genes": 0,
+    "tools": 0,
+    "samples": 0,
+    "curations": 0,
+    "publications": 2,
+    "_proj_titles": [],
+    "_totals": {
+     "projects": 0,
+     "species": 0,
+     "genes": 0,
+     "tools": 0,
+     "samples": 0,
+     "curations": 0,
+     "publications": 2
+    }
+   },
+   "injection drug": {
+    "projects": 3,
+    "species": 0,
+    "genes": 0,
+    "tools": 2,
+    "samples": 0,
+    "curations": 2,
+    "publications": 5,
+    "_proj_titles": [
+     "WGBS of control and DAC-treated tumor tissue from PDX model",
+     "Reversible epigenetic alterations mediate PSMA expression heterogeneity in advan",
+     "Transcriptome and Bisulfite sequencing of drug treated breast cancer cell lines"
+    ],
+    "_totals": {
+     "projects": 3,
+     "species": 0,
+     "genes": 0,
+     "tools": 2,
+     "samples": 0,
+     "curations": 2,
+     "publications": 21
+    }
+   }
+  }
+ },
  "NIDA-CGS": "alan adı izin listesinde değil; başvuru/dbGaP gerektiren kaynak; taranmadı"
 }
