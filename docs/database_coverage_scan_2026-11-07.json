@@ -1113,5 +1113,423 @@
    "Jahn 2024 (SH-SY5Y, HU-210, promotör metilasyonu)": "10.1038/s41537-024-00498-6"
   },
   "yanlis_pozitif": "K2/spice/bonsai/kush/jamaica: gen adı (JAK2, SPICE1), bitki (Arabidopsis, Cannabis sativa mikroçoğaltım) ve ilgisiz GEO serileri; 5F-MDMB-PINACA/4F-MDMB-BINACA GEO eşleşmeleri belirteç bölünmesinden kaynaklı, hiçbiri sentetik kannabinoid değil"
+ },
+ "eroin_opioid_ad_taramasi": {
+  "terimler": [
+   "heroin",
+   "diacetylmorphine",
+   "diamorphine",
+   "opiate",
+   "opiate addiction",
+   "opioid use disorder",
+   "opioid dependence",
+   "morphine",
+   "methadone",
+   "buprenorphine",
+   "fentanyl",
+   "oxycodone",
+   "tramadol",
+   "codeine",
+   "injection drug use",
+   "OUD"
+  ],
+  "atlas_catalog_geo": {
+   "heroin": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE77056",
+      47,
+      "Genome-wide DNA methylation profile in the peripheral blood of cocaine and crack"
+     ],
+     [
+      "GSE98203",
+      88,
+      "DNA methylation profiling of human prefrontal cortex neurons in heroin users sho"
+     ],
+     [
+      "GSE72680",
+      422,
+      "DNA Methylation of African Americans from the Grady Trauma Project"
+     ]
+    ]
+   },
+   "diacetylmorphine": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE77056",
+      47,
+      "Genome-wide DNA methylation profile in the peripheral blood of cocaine and crack"
+     ],
+     [
+      "GSE98203",
+      88,
+      "DNA methylation profiling of human prefrontal cortex neurons in heroin users sho"
+     ],
+     [
+      "GSE72680",
+      422,
+      "DNA Methylation of African Americans from the Grady Trauma Project"
+     ]
+    ]
+   },
+   "diamorphine": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE77056",
+      47,
+      "Genome-wide DNA methylation profile in the peripheral blood of cocaine and crack"
+     ],
+     [
+      "GSE98203",
+      88,
+      "DNA methylation profiling of human prefrontal cortex neurons in heroin users sho"
+     ],
+     [
+      "GSE72680",
+      422,
+      "DNA Methylation of African Americans from the Grady Trauma Project"
+     ]
+    ]
+   },
+   "opiate": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "opiate addiction": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE98203",
+      88,
+      "DNA methylation profiling of human prefrontal cortex neurons in heroin users sho"
+     ]
+    ]
+   },
+   "opioid use disorder": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE235818",
+      38,
+      "Profiling Neuronal Methylome and Hydroxymethylome of Opioid Use Disorder in the "
+     ]
+    ]
+   },
+   "opioid dependence": {
+    "atlas": [
+     "opioid dependence (OD)"
+    ],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "morphine": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE151485",
+      100,
+      "Effect of short-term prescription opioids on DNA methylation of the OPRM1 promot"
+     ],
+     [
+      "GSE98203",
+      88,
+      "DNA methylation profiling of human prefrontal cortex neurons in heroin users sho"
+     ]
+    ]
+   },
+   "methadone": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "buprenorphine": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "fentanyl": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "oxycodone": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE151485",
+      100,
+      "Effect of short-term prescription opioids on DNA methylation of the OPRM1 promot"
+     ]
+    ]
+   },
+   "tramadol": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": []
+   },
+   "codeine": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE151485",
+      100,
+      "Effect of short-term prescription opioids on DNA methylation of the OPRM1 promot"
+     ]
+    ]
+   },
+   "injection drug use": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE274997",
+      52,
+      "Clinical response to azacitidine in MDS is associated with distinct DNA methylat"
+     ],
+     [
+      "GSE205651",
+      15,
+      "Targeted systematic evolution of an RNA platform neutralizing DNMT1 function and"
+     ],
+     [
+      "GSE186825",
+      22,
+      "Epigenetic priming enhances anti-tumor immunity in resistant ovarian cancer [met"
+     ],
+     [
+      "GSE128299",
+      53,
+      "Genomic DNA methylation distinguishes human FCD subtypes"
+     ],
+     [
+      "GSE107082",
+      791,
+      "DNA methylation signatures of injection illicit drug use (IDU) and hepatitis C ("
+     ],
+     [
+      "GSE107080",
+      405,
+      "DNA methylation signatures of illicit drug injection and hepatitis C are associa"
+     ],
+     [
+      "GSE100264",
+      386,
+      "DNA methylation signatures of injection illicit drug use (IDU) and hepatitis C ("
+     ],
+     [
+      "GSE102994",
+      22,
+      "Combined epigenetic and differentiation-based treatment inhibits neuroblastoma t"
+     ],
+     [
+      "GSE68379",
+      1028,
+      "The landscape of pharmacogenomic interactions in human cancer"
+     ],
+     [
+      "GSE52140",
+      17,
+      "Examination of genome-wide methylation changes in lung cancer cell lines A549 (A"
+     ]
+    ]
+   },
+   "OUD": {
+    "atlas": [],
+    "catalog": [
+     0,
+     []
+    ],
+    "geo": [
+     [
+      "GSE235818",
+      38,
+      "Profiling Neuronal Methylome and Hydroxymethylome of Opioid Use Disorder in the "
+     ]
+    ]
+   }
+  },
+  "methbank": {
+   "heroin": {
+    "proj": [],
+    "pub": []
+   },
+   "diacetylmorphine": {
+    "proj": [],
+    "pub": []
+   },
+   "opiate": {
+    "proj": [],
+    "pub": []
+   },
+   "opioid use disorder": {
+    "proj": [
+     "Identification of DNA Methylation Predicts Onset of PTSD and Depressio",
+     "UCSD Human Reference Epigenome Mapping Project",
+     "Stochastic anomaly of methylome but persistent SRY hypermethylation in",
+     "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons I",
+     "Strawberry methylome dynamics"
+    ],
+    "pub": [
+     "Genome-Wide Epigenomic Analyses in Patients With Nociceptive and Neuropathic Chr",
+     "Cord blood DNA methylome in newborns later diagnosed with autism spectrum disord",
+     "DNA hypermethylation of serotonin transporter gene promoter in drug naïve patien",
+     "Identification of DNA Methylation Changes That Predict Onset of Post-traumatic S",
+     "A genome-wide methylation study reveals X chromosome and childhood trauma methyl"
+    ]
+   },
+   "morphine": {
+    "proj": [],
+    "pub": []
+   },
+   "methadone": {
+    "proj": [],
+    "pub": []
+   },
+   "fentanyl": {
+    "proj": [],
+    "pub": []
+   },
+   "buprenorphine": {
+    "proj": [],
+    "pub": []
+   }
+  },
+  "yeni_GEO": {
+   "GSE107082": {
+    "title": "DNA methylation signatures of injection illicit drug use (IDU) and hepatitis C (HCV) predict HIV pathophysiologic frailty",
+    "gpl": [
+     "GPL16304",
+     "GPL21145"
+    ],
+    "pmid": [
+     "29269866"
+    ],
+    "n": 790
+   },
+   "GSE107080": {
+    "title": "DNA methylation signatures of illicit drug injection and hepatitis C are associated with HIV frailty II",
+    "gpl": [
+     "GPL21145"
+    ],
+    "pmid": [
+     "29269866"
+    ],
+    "n": 404
+   },
+   "GSE151485": {
+    "title": "Effect of short-term prescription opioids on DNA methylation of the OPRM1 promoter",
+    "gpl": [
+     "GPL21145"
+    ],
+    "pmid": [
+     "32493461"
+    ],
+    "n": 99
+   },
+   "GSE235818": {
+    "title": "Profiling Neuronal Methylome and Hydroxymethylome of Opioid Use Disorder in the Human Orbitofrontal Cortex",
+    "gpl": [
+     "GPL18573"
+    ],
+    "pmid": [
+     "37507366",
+     "41513637"
+    ],
+    "n": 37
+   },
+   "GSE72680": {
+    "title": "DNA Methylation of African Americans from the Grady Trauma Project",
+    "gpl": [
+     "GPL13534"
+    ],
+    "pmid": [
+     "31113877"
+    ],
+    "n": 421
+   }
+  },
+  "kalibrasyon_GSE151485": {
+   "days": {
+    "n": 89,
+    "persons": 32,
+    "nested_r_log": -0.04786691745433472,
+    "mae_log": 0.5020366545552924,
+    "base_mae_log": 0.4898926543059622,
+    "fixed_r": -0.1419919130012937,
+    "perm_mean": -0.15114361721730865,
+    "perm_q95": 0.08846551647693184,
+    "p": 0.42574257425742573,
+    "age_rho": 0.19491147708236056
+   },
+   "mme": {
+    "n": 89,
+    "persons": 32,
+    "nested_r_log": -0.20038234684444828,
+    "mae_log": 0.9124920516003109,
+    "base_mae_log": 0.8187677002936286,
+    "fixed_r": -0.26273958001439196,
+    "perm_mean": -0.1699891676634885,
+    "perm_q95": 0.07037567956973408,
+    "p": 0.7524752475247525,
+    "age_rho": 0.2275313929734167
+   }
+  }
  }
 }
