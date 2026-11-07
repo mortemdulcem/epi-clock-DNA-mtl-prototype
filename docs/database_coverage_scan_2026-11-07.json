@@ -737,5 +737,381 @@
    }
   }
  },
- "NIDA-CGS": "alan adı izin listesinde değil; başvuru/dbGaP gerektiren kaynak; taranmadı"
+ "NIDA-CGS": "alan adı izin listesinde değil; başvuru/dbGaP gerektiren kaynak; taranmadı",
+ "sentetik_kannabinoid_ad_taramasi": {
+  "terimler": [
+   "bonzai",
+   "bonsai",
+   "spice",
+   "K2",
+   "kush",
+   "jamaica",
+   "black mamba",
+   "scooby snax",
+   "synthetic marijuana",
+   "synthetic cannabis",
+   "JWH-018",
+   "JWH-073",
+   "JWH-250",
+   "AM-2201",
+   "UR-144",
+   "XLR-11",
+   "HU-210",
+   "CP-47,497",
+   "AB-FUBINACA",
+   "AB-CHMINACA",
+   "AB-PINACA",
+   "ADB-FUBINACA",
+   "5F-ADB",
+   "MDMB-CHMICA",
+   "5F-MDMB-PINACA",
+   "MDMB-4en-PINACA",
+   "ADB-BUTINACA",
+   "CUMYL-4CN-BINACA",
+   "4F-MDMB-BINACA",
+   "cannabimimetic",
+   "SCRA"
+  ],
+  "sonuc": {
+   "bonzai": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "bonsai": {
+    "atlas": [],
+    "mb": {
+     "proj": [
+      "Dysfunction of histone demethylase IBM1 in Arabidopsis cause"
+     ],
+     "pub": [
+      "Dysfunction of histone demethylase IBM1 in Arabidopsis causes autoimmu"
+     ]
+    },
+    "geo": "0",
+    "epmc": 22
+   },
+   "spice": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 28
+   },
+   "K2": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "239",
+    "epmc": 36
+   },
+   "kush": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 2
+   },
+   "jamaica": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "1",
+    "epmc": 0
+   },
+   "black mamba": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "scooby snax": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "synthetic marijuana": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "BRAT-nova: fast and accurate mapping of bisulfite-treated reads.",
+      "QDMR: a quantitative method for identification of differentially methy",
+      "HPG-DHunter: an ultrafast, friendly tool for DMR detection and visuali",
+      "Identification of cell type-specific methylation signals in bulk whole",
+      "Genome-Wide DNA Methylation Alterations and Potential Risk Induced by "
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "synthetic cannabis": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "Refraining from use diminishes cannabis-associated epigenetic changes ",
+      "Sperm DNA methylation alterations from cannabis extract exposure are e",
+      "Cannabis use is associated with potentially heritable widespread chang",
+      "Developmental cannabidiol exposure increases anxiety and modifies geno",
+      "BRAT-nova: fast and accurate mapping of bisulfite-treated reads."
+     ]
+    },
+    "geo": "0",
+    "epmc": 1
+   },
+   "JWH-018": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 1
+   },
+   "JWH-073": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "JWH-250": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "AM-2201": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "The DNA methylation landscape of advanced prostate cancer.",
+      "CyMATE: a new tool for methylation analysis of plant genomic DNA after",
+      "funtooNorm: an R package for normalization of DNA methylation data whe",
+      "Global analysis of methylation profiles from high resolution CpG data.",
+      "Variant Review with the Integrative Genomics Viewer."
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "UR-144": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "XLR-11": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 1
+   },
+   "HU-210": {
+    "atlas": [],
+    "mb": {
+     "proj": [
+      "Oryza sativa strain: Nipponbare Genome sequencing",
+      "Dynamic patterns of DNA methylation in the normal prostate e"
+     ],
+     "pub": [
+      "The Transcriptome and DNA Methylome Landscapes of Human Primordial Ger",
+      "The BiSearch web server.",
+      "Detection of significantly differentially methylated regions in target",
+      "BSPAT: a fast online tool for DNA methylation co-occurrence pattern an",
+      "BS-virus-finder: virus integration calling using bisulfite sequencing "
+     ]
+    },
+    "geo": "0",
+    "epmc": 1
+   },
+   "CP-47,497": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "Whole‑genome scale identification of methylation markers specific for ",
+      "CandiMeth: Powerful yet simple visualization and quantification of DNA",
+      "Comparative analyses of sperm DNA methylomes among human, mouse and ca",
+      "Integrating Signals from Sperm Methylome Analysis and Genome-Wide Asso",
+      "Comparative whole genome DNA methylation profiling of cattle sperm and"
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "AB-FUBINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "Development and application of an integrated allele-specific pipeline ",
+      "Genome-wide DNA methylation profiling shows a distinct epigenetic sign",
+      "Exaggerated CpH methylation in the autism-affected brain.",
+      "Cannabis use is associated with potentially heritable widespread chang",
+      "Rheumatoid Arthritis Patients, Both Newly Diagnosed and Methotrexate T"
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "AB-CHMINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "Development and application of an integrated allele-specific pipeline ",
+      "Genome-wide DNA methylation profiling shows a distinct epigenetic sign",
+      "Exaggerated CpH methylation in the autism-affected brain.",
+      "Cannabis use is associated with potentially heritable widespread chang",
+      "Rheumatoid Arthritis Patients, Both Newly Diagnosed and Methotrexate T"
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "AB-PINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": [
+      "Development and application of an integrated allele-specific pipeline ",
+      "Genome-wide DNA methylation profiling shows a distinct epigenetic sign",
+      "Exaggerated CpH methylation in the autism-affected brain.",
+      "Cannabis use is associated with potentially heritable widespread chang",
+      "Rheumatoid Arthritis Patients, Both Newly Diagnosed and Methotrexate T"
+     ]
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "ADB-FUBINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "5F-ADB": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "MDMB-CHMICA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "5F-MDMB-PINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "9",
+    "epmc": 0
+   },
+   "MDMB-4en-PINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "ADB-BUTINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "CUMYL-4CN-BINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   },
+   "4F-MDMB-BINACA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "17",
+    "epmc": 0
+   },
+   "cannabimimetic": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 4
+   },
+   "SCRA": {
+    "atlas": [],
+    "mb": {
+     "proj": [],
+     "pub": []
+    },
+    "geo": "0",
+    "epmc": 0
+   }
+  },
+  "gercek_eslesmeler": {
+   "Pehlivan 2021 (insan, global 5-mC + NR3C1)": "10.1016/j.psychres.2021.113774",
+   "Jahn 2024 (SH-SY5Y, HU-210, promotör metilasyonu)": "10.1038/s41537-024-00498-6"
+  },
+  "yanlis_pozitif": "K2/spice/bonsai/kush/jamaica: gen adı (JAK2, SPICE1), bitki (Arabidopsis, Cannabis sativa mikroçoğaltım) ve ilgisiz GEO serileri; 5F-MDMB-PINACA/4F-MDMB-BINACA GEO eşleşmeleri belirteç bölünmesinden kaynaklı, hiçbiri sentetik kannabinoid değil"
+ }
 }
