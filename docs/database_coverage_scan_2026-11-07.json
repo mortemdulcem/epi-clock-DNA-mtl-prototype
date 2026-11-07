@@ -1,0 +1,85 @@
+{
+ "tarih": "2026-11-07",
+ "EWAS Catalog": {
+  "Lifetime cannabis use": {
+   "satir": 143,
+   "calisma": 1,
+   "PMID": "32803843",
+   "N": 2583,
+   "CpG": 130,
+   "P<1e-7": [
+    "cg15973234 KIAA1199"
+   ]
+  },
+  "Alcohol consumption": "yanit var, sunucu yaniti 1,7 MB'ta kesti (tam sayim yok)",
+  "Smoking": "yanit var, sunucu yaniti 1,5 MB'ta kesti (tam sayim yok)",
+  "bos dondu": [
+   "Cocaine",
+   "Heroin",
+   "Opioid use",
+   "Opioid dependence",
+   "Methamphetamine",
+   "Cannabis use",
+   "Cannabis",
+   "Nicotine",
+   "Ketamine",
+   "MDMA",
+   "Benzodiazepine",
+   "Injection drug use",
+   "Substance use disorder"
+  ]
+ },
+ "PGC-SUD": "sud2020-op, sud2020-cud, sud2019-alcuse, sud2018-alc: GWAS ozet istatistikleri (metilasyon degil)",
+ "ClinPGx": {
+  "OPRM1": {
+   "id": "PA31945",
+   "cpic": false
+  },
+  "DRD2": {
+   "id": "PA27478",
+   "cpic": false
+  },
+  "DRD4": {
+   "id": "PA27480",
+   "cpic": false
+  },
+  "SLC6A3": {
+   "id": "PA311",
+   "cpic": false
+  },
+  "COMT": {
+   "id": "PA117",
+   "cpic": false
+  },
+  "CYP2D6": {
+   "id": "PA128",
+   "cpic": true
+  },
+  "CYP2B6": {
+   "id": "PA123",
+   "cpic": true
+  },
+  "ADH1B": {
+   "id": "PA24571",
+   "cpic": false
+  },
+  "ALDH2": {
+   "id": "PA24696",
+   "cpic": false
+  },
+  "CHRNA5": {
+   "id": "PA26491",
+   "cpic": false
+  },
+  "CNR1": {
+   "id": "PA26681",
+   "cpic": false
+  },
+  "BDNF": {
+   "id": "PA31891",
+   "cpic": false
+  }
+ },
+ "EWAS Atlas": "ana sayfa erisilebilir (200); madde aramasi yapilmadi (arama uc noktasi 404)",
+ "MethBank": "ana sayfa erisilebilir (200); madde aramasi yapilmadi"
+}
