@@ -20,6 +20,11 @@ Referanslar:
 - Cayman Chemical NPS Reference Library
 - DEA Emerging Threat Reports
 - PubChem Substance Database
+Not: Aşağıdaki kaynaklar, bu dosyadaki tabloların derlenmesinde
+başvurulan referanslardır. Modül bu kaynaklara programatik olarak
+bağlanmaz ve onlardan veri çekmez; tablolar elle derlenmiştir ve
+kaynakların güncel sürümleriyle otomatik olarak eşitlenmez.
+
 ================================================================================
 """
 

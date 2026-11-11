@@ -1,4 +1,9 @@
 """
+Not: Bu modülün adı UNODC terminolojisini izler; modül UNODC veri
+portalına veya başka bir dış servise bağlanmaz. İçerdiği 81 kayıt
+elle derlenmiş yerel bir tablodur ve dış kaynaklarla otomatik
+eşitlenmez.
+
 UNODC Veri Kaynaklari Modulu
 ============================
 
@@ -19,7 +24,6 @@ import os
 import json
 import time
 import hashlib
-import requests
 from typing import Dict, List, Optional, Any
 from dataclasses import dataclass, field
 from datetime import datetime
