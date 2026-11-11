@@ -85,6 +85,37 @@ benzoylecgonine and trans-3'-hydroxycotinine. 16 identifiers were corrected;
 2 name a position-unspecified isomer with no single PubChem entry and are
 labelled accordingly.
 
+## Forensic decision-support rules
+
+`prompts/forensic_decision_support.md` holds the system instruction for the
+decision-support module: it evaluates the analytical data of samples already in
+hand, classifies findings, states the evidence level and flags what needs
+verification. It forbids proposing new structures, derivative lists or
+production conditions, and forbids inferring a production route from molecular
+identity.
+
+Three of its evaluation rules are enforced by computation in
+`modules/forensic_checks.py` rather than by language, so the answer does not
+depend on how the question is phrased:
+
+* **Rule 2** — a claimed stereochemical change must be possible for the
+  structure. Racemisation requires at least one stereogenic centre and
+  epimerisation at least two, counted with RDKit. JWH-018 has none, so a
+  racemisation claim about it is rejected on the structure.
+* **Rule 3** — a difference between two samples is classified from the layers
+  of the InChIKey and the molecular formula: stereochemical difference, salt or
+  solvate difference, constitutional isomerism, or different composition.
+* **Rule 6** — a formula or accurate-mass match is reported with the isomer
+  ambiguity it carries, by counting how many compounds of the reference set
+  share that formula. Absence from the reference set is reported as outside its
+  coverage, never as novelty.
+
+An unparseable structure raises rather than returning a quiet answer.
+
+```
+python validation/cheminformatics/test_forensic_checks.py
+```
+
 ## Scope
 
 This validates structural classification: given a structure, which class it
