@@ -25,7 +25,7 @@ import incb_listeleri as il                                    # noqa: E402
 BEKLENEN_DAGILIM = {
     "yellow": {"I": 167, "II": 10, "IV": 18},
     "green": {"I": 33, "II": 65, "III": 9, "IV": 69},
-    "red": {"I": 40, "II": 8},
+    "red": {"I": 43, "II": 8},
     "new": {"II": 1, "IV": 1},
 }
 

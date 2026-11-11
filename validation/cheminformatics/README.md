@@ -206,7 +206,7 @@ came from and the module works offline.
 | --- | --- | --- | --- |
 | Yellow | 1961 Single Convention, narcotic drugs | 65th, July 2026 | 195 rows, 177 distinct substances |
 | Green | 1971 Convention, psychotropic substances | 36th, 2025 | 176 |
-| Red | 1988 Convention, Tables I and II (precursors) | 23rd, July 2025 | 48 |
+| Red | 1988 Convention, Tables I and II (precursors) | 23rd, July 2025 | 51 |
 | New substances | 1971 Convention, CND 68th session | 2025 | 2 |
 
 The Yellow List yields more rows than substances because Schedule IV of the
@@ -225,7 +225,8 @@ uncontrolled substances (caffeine, aspirin, paracetamol, atrazine) produce no
 match at all — the negative controls show the lookup is not a loose search
 that matches everything.
 
-Two parsing defects were found by the check-digit test and fixed. In the Green
+Three parsing defects were found and fixed, two by the check-digit test and
+one by the PubChem cross-check below. In the Green
 List the column positions taken from the header labels sit up to ten
 characters to the right of the data, so slicing at those positions removed the
 leading digit of every CAS number (`209414-07-3` was read as `09414-07-3`) and
@@ -235,18 +236,56 @@ List marks the end of a record with the words `CAS number`, not with a
 number, because some entries read `n/a`; keying on the number dropped twelve
 scheduled glycidic acid esters.
 
-### Known limitations
+### Cross-check against PubChem
 
-Two source defects remain, both reported rather than silently carried:
+`audit_incb_cas.py` takes every parsed CAS number, looks it up in PubChem and
+asks whether the record's own name appears among that compound's synonyms.
+This catches what the check digit cannot: a misparsed number that happens to
+be a valid CAS for some other substance passes the check digit but fails on
+the name. Output is `incb_cas_audit.csv`.
 
-- `3-Methoxyphencyclidine` prints as `72242-03-06`, a CAS number with a
-  footnote digit attached. Only one reading passes the check digit, so it is
-  repaired to `72242-03-6` and the source string is kept in `cas_kaynakta`.
+The audit found one real defect. A record begins at a small indent rather than
+at column zero — `4-Piperidone` is printed one space in — and the parser took
+column zero as the condition, so that record never opened and its CAS number
+`41661-47-6` was appended to the preceding entry, the P-2-P methyl glycidic
+acid tert-butyl ester, whose own CAS reads `n/a`. Relaxing the condition to an
+indent of two or less recovered three Table I substances that had been
+swallowed the same way — 3,4-MDP-2-P methyl glycidic acid, 4-Piperidone and
+alpha-Phenylacetoacetamide (APAA) — taking the Red List from 48 records to 51.
+A second guard now makes the misattribution structurally impossible: once a
+record has its `CAS number` line, no further right-column text is appended to
+it.
+
+The remaining flags are not defects. Most are a list name against an INN or a
+systematic name for the same substance — `methyl α-phenyl-2-piperidine
+acetate` against methylphenidate, `α-(α-methoxybenzyl)-4-(β-methoxyphenethyl)`
+against zipeprol, trimeperidine against promedol, the glycidic acid esters
+against their IUPAC names — where the CAS number is confirmed by PubChem
+returning a record for it. Two entries, cannabis and opium, have no PubChem
+compound record at all because they are natural products rather than single
+compounds.
+
+### Source defects and their corrections
+
+Two CAS numbers are misprinted in the Green List. Neither is silently
+guessed:
+
+- `3-Methoxyphencyclidine` prints as `72242-03-06`, with a footnote digit
+  attached. Only one reading passes the check digit, so it resolves
+  algorithmically to `72242-03-6`; PubChem CID 11778080 confirms it. The
+  source string is kept in `cas_kaynakta`.
 - `clonazolam` prints as `33887-0-4`, whose middle group is one digit short.
   Three single-digit insertions pass the check digit — `33887-02-4`,
-  `33887-10-4` and `33887-60-4` — so the number is ambiguous and the module
-  refuses to choose: `cas` is left empty and the source string is kept in
-  `cas_ham`. The record is still reachable by name (Green List, Schedule IV).
+  `33887-10-4` and `33887-60-4` — so the check digit cannot decide it. It is
+  corrected from an external source instead, through the `KAYNAK_DUZELTMELERI`
+  table, which records the value, why the parser could not derive it, and what
+  verified it: PubChem CID 12317881 gives `33887-02-4` as its only CAS synonym,
+  and its systematic name matches the Green List chemical-name field exactly,
+  so the structure and not merely the name is confirmed. The record carries
+  `cas_duzeltildi` with that justification and keeps the source string, so the
+  correction is visible in any report rather than indistinguishable from
+  parsed data. The correction is applied only when the source still holds the
+  defective value, so a later edition that fixes it is not overwritten.
 
 In four Green List rows a single space separates the substance name from the
 chemical name, so the two fall into one field. The pieces are not split
@@ -332,3 +371,5 @@ manuscript was corrected accordingly.
 | `bench.json` | the 36-compound benchmark with PubChem records |
 | `test_incb_listeleri.py` | offline checks on the four INCB list parsers |
 | `test_adli_uyari.py` | offline branch checks on the forensic statement |
+| `audit_incb_cas.py` | cross-checks every parsed CAS number against PubChem |
+| `incb_cas_audit.csv` | per-record result of that cross-check |

@@ -58,7 +58,7 @@ KAYNAKLAR = {
         "baski": "23rd edition, July 2025",
         "sozlesme": "1988 Convention, Tables I and II",
         "url": "https://www.incb.org/incb/en/precursors/Red_Forms/red-list.html",
-        "beklenen": {"kayit": 48, "cizelge": {"I": 40, "II": 8}},
+        "beklenen": {"kayit": 51, "cizelge": {"I": 43, "II": 8}},
     },
     "new": {
         "dosya": "psy_new_substances_2025_EN.pdf",
@@ -69,6 +69,54 @@ KAYNAKLAR = {
         "beklenen": {"kayit": 2},
     },
 }
+
+
+# ---------------------------------------------------------------------------
+# Kaynak belgedeki basım hatalarının denetlenebilir düzeltmeleri.
+#
+# Bir değeri elle düzeltmek, ayrıştırıcının tahmin yürütmesinden farklıdır:
+# düzeltme burada, gerekçesiyle ve hangi kaynaktan doğrulandığıyla yazılıdır,
+# ve kayda "cas_duzeltildi" alanı eklenir, böylece raporda görünür. Kayıt
+# kaynaktaki ham değeri de taşımaya devam eder.
+#
+# Buraya yalnızca bağımsız olarak doğrulanmış değerler girer. Saklama hanesi
+# tek başına yeterli değildir: birden çok okuma onu geçebiliyor.
+# ---------------------------------------------------------------------------
+KAYNAK_DUZELTMELERI = {
+    ("green", "PC016"): {
+        "alan": "cas",
+        "kaynakta": "33887-0-4",
+        "deger": "33887-02-4",
+        "gerekce": ("Kaynakta CAS numarasının orta grubu tek hane basılmış. "
+                    "Saklama hanesi üç okumayı birden geçtiği için "
+                    "(33887-02-4, 33887-10-4, 33887-60-4) numara "
+                    "hesaplamayla belirlenemiyor."),
+        "dogrulama": ("PubChem CID 12317881 (clonazolam): tek CAS eş anlamlısı "
+                      "33887-02-4 ve PubChem'in sistematik adı "
+                      "'6-(2-chlorophenyl)-1-methyl-8-nitro-4H-[1,2,4]triazolo"
+                      "[4,3-a][1,4]benzodiazepine', Yeşil Liste'nin kimyasal ad "
+                      "alanıyla birebir uyuşuyor; yalnız ad değil yapı kimliği "
+                      "de teyitli. 2026-11-12 tarihinde sorgulandı."),
+    },
+}
+
+
+def _duzeltmeleri_uygula(liste, kayitlar):
+    for k in kayitlar:
+        d = KAYNAK_DUZELTMELERI.get((liste, k.get("ids_kodu")))
+        if not d or d["alan"] != "cas":
+            continue
+        # düzeltme yalnızca kaynaktaki değer beklenenle aynıysa uygulanır:
+        # yeni bir baskıda hata düzeltilmişse üzerine yazılmaması gerekir
+        mevcut = k.get("cas_ham") or k.get("cas") or ""
+        if d["kaynakta"] not in str(mevcut):
+            continue
+        k["cas"] = d["deger"]
+        k["cas_kaynakta"] = d["kaynakta"]
+        k["cas_duzeltildi"] = {"gerekce": d["gerekce"],
+                               "dogrulama": d["dogrulama"]}
+        k.pop("cas_ham", None)
+    return kayitlar
 
 
 def _metin(yol):
@@ -402,7 +450,11 @@ def _oku_red(metin):
                                                            "codes that comprise"))
                 or "specifically excluded" in s or re.match(r"^\d{1,2}\s+[A-Z]", govde)):
             continue
-        if govde and girinti == 0:
+        # Kayıt başlangıcı sıfır girinti değil, küçük girintiyle tanınır:
+        # bazı maddeler bir boşluk içeride basılmış ("4-Piperidone" girinti 1)
+        # ve sıfır koşulu bunları yeni kayıt saymadığı için CAS numaraları
+        # önceki kayda ekleniyordu. Devam satırları 7 girintiden içeride.
+        if govde and girinti <= 2:
             # Ad iki satıra yayılmış olabilir ("tert-Butyl 4-oxopiperidine-1-
             # carboxylate (1-boc-4-piperidone)"). Kayıt henüz CAS satırını
             # görmediyse girintisiz satır yeni kayıt değil, adın devamıdır.
@@ -411,7 +463,9 @@ def _oku_red(metin):
             else:
                 kapat()
                 acik = {"ad_parcalari": [govde], "sag": [], "tablo": tablo}
-        if sag and acik:
+        # CAS satırı görülmüş bir kayda başka sağ kolon eklenmez: aksi
+        # hâlde sonraki kaydın CAS'ı buraya sızabiliyor.
+        if sag and acik and not acik.get("tamam"):
             acik["sag"].append(sag)
             # Kayıt sonu işareti CAS *numarası* değil, "CAS number" ifadesinin
             # kendisidir: bazı maddelerde değer "n/a" yazar.
@@ -466,7 +520,7 @@ def oku(liste):
         raise FileNotFoundError(
             "Liste belgesi yok: %s. Belge INCB sitesinden indirilmelidir: %s"
             % (yol, bilgi["url"]))
-    kayitlar = _AYRISTIRICI[liste](_metin(yol))
+    kayitlar = _duzeltmeleri_uygula(liste, _AYRISTIRICI[liste](_metin(yol)))
     sonuc = (kayitlar, dict(bilgi, kayit_sayisi=len(kayitlar)))
     _ONBELLEK[liste] = sonuc
     return sonuc
@@ -585,6 +639,7 @@ def bilinen_sinirliliklar():
             "kayit": len(kayitlar),
             "cas_olan": sum(1 for k in kayitlar if k.get("cas")),
             "cas_dogrulanamayan": sum(1 for k in kayitlar if k.get("cas_ham")),
+            "cas_elle_duzeltilen": sum(1 for k in kayitlar if k.get("cas_duzeltildi")),
         }
         # Ad alanına kimyasal adın kaynaşması yalnızca INN biçimli adların
         # bulunduğu listelerde ölçülebilir. Kırmızı Liste'de adlar zaten
