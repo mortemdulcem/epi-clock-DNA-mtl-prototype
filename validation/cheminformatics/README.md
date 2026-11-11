@@ -315,19 +315,56 @@ written at all when that condition fails, so the statement cannot be stronger
 than the finding behind it. `metin()` renders it as plain text with the sample
 code, query date, evidence level, statement, recommended steps and caveats.
 
-Three distinctions are held in the wording:
+### Two claims, and what each costs
 
-- The module identifies nothing. It evaluates the structure it was given, so
-  the statement reads "the structure submitted is consistent with the record
-  for X", not "X was detected". That the sample *is* that structure is
-  established analytically — mass spectrometry, NMR, comparison against a
-  reference standard — not here.
-- Absence from a list is not novelty. The no-match branch never writes "new
-  substance"; it writes "not recorded in the editions consulted" and names
-  them.
-- Whether salts and stereoisomers fall within the scope of control is a legal
-  determination. The connectivity branch states the finding and says in terms
-  that the determination has not been made.
+The statement does say "X was detected in the sample" and does say the
+substance is a previously unreported new psychoactive substance — the two
+conclusions a forensic report exists to carry. Neither is written on structural
+agreement alone, because neither follows from it. Each is gated on the evidence
+that would be needed to defend it, supplied through the optional `analitik`
+argument, and when the evidence is absent the missing pieces are written out as
+the work still to be done.
+
+Identification requires three things to be on record, after SWGDRUG category A:
+a structure-specific confirmatory technique (GC-MS, LC-HRMS or NMR), comparison
+against a certified reference standard, and a recorded retention-time and
+spectral match. With all three, the statement reads "X was detected in the
+sample" and names the techniques. With any missing, it falls back to "the
+structure submitted is consistent with the record for X" and each missing
+condition becomes a recommendation.
+
+Novelty requires that the control lists came back empty *and* that the
+reporting databases and the literature were searched and came back empty too —
+UNODC EWA, the EU Early Warning System and a literature search. With all three
+negative, the statement reads that the substance is assessed as a previously
+unreported new psychoactive substance, qualified in the next sentence as a
+characterisation bounded by the sources searched rather than a claim that the
+substance was made for the first time, and the recommendation becomes
+notification to EWA and EUDA. With any of the three not searched, the branch
+falls back to "not recorded in the editions consulted" and names what is left
+to search. Novelty is independent of identification: an unlisted substance can
+be assessed as new before its identity is analytically confirmed.
+
+Whether salts and stereoisomers fall within the scope of control stays a legal
+determination. The connectivity branch states the finding and says in terms
+that the determination has not been made.
+
+An identity mismatch between the reported name and the submitted structure
+suppresses the identification statement even when the analytical evidence is
+complete: if the name and the structure disagree, which substance was detected
+is exactly what is unsettled.
+
+Evidence is reported on two axes rather than one, because they move
+independently: `kimlik_duzeyi` for the identity and `kontrol_duzeyi` for the
+control status. A substance can be analytically confirmed and absent from every
+list at once.
+
+Recommended further testing is named, not generic, and is generated from the
+specific gap: chiral column chromatography or NMR for unassigned stereocentres,
+counter-ion analysis for an unresolved salt form, NMR with high-resolution mass
+for full structure elucidation of a novel candidate, comparison against the
+listed isomer's reference standard for a connectivity-only match. A technique
+already recorded as performed is never recommended again.
 
 The control branches are mutually exclusive and ordered strongest evidence
 first — exact CAS match, same connectivity, regulatory statement only, no
@@ -341,12 +378,16 @@ unassigned stereocentres, a connectivity-only match, no CAS number — rather
 than as a standing list of methods.
 
 `test_adli_uyari.py` runs offline against hand-built assessment dictionaries
-and asserts what is *not* said: 18 checks across six branches, including that
-a mismatch suppresses the class and control statements, that the no-match
-branch avoids "new substance" and names the editions, that a connectivity
-match is not promoted to a plain control finding, that several matching
-classes are not collapsed to one, and that a repeated sentence is not emitted
-twice.
+and asserts which statements appear and which do not: 31 checks across twelve
+branches. Among them, that a mismatch suppresses the class and control
+statements and still suppresses identification when the analytical evidence is
+complete; that identification appears only with all three conditions on record
+and falls back with any missing; that novelty appears only with all three
+external searches negative and is independent of identification; that novelty
+carries its scope qualifier; that a connectivity match is not promoted to a
+plain control finding; that several matching classes are not collapsed to one;
+that a performed technique is not recommended again; and that a repeated
+sentence is not emitted twice.
 
 ## Scope
 

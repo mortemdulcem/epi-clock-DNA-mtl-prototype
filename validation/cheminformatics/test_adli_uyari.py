@@ -8,7 +8,11 @@ Denetlenen şey beyanın üslubu değil, neyin söylenmediğidir:
   - listede bulunmamak "yeni madde" diye yazılmamalı,
   - yalnızca bağlanabilirlik eşleşmesi kesin denetim beyanına çevrilmemeli,
   - birden çok sınıf eşleşince tek sınıf seçilmemeli,
-  - aynı cümle yinelenmemeli.
+  - aynı cümle yinelenmemeli,
+  - kimlik beyanı yalnızca analitik koşullar kayda geçtiğinde kurulmalı,
+  - yenilik beyanı yalnızca bildirim veritabanları ve literatür de
+    sorgulanmış ve negatif olduğunda kurulmalı,
+  - zaten uygulanmış bir yöntem yeniden önerilmemeli.
 """
 import os
 import sys
@@ -123,6 +127,66 @@ def main():
     denetle("ad eslemesi cekincesi var",
             any("ad eşlemesi" in c for c in u["cekinceler"]),
             "ad uzerinden eslesme zayifligi bildirilmeli")
+
+    TAM_ANALITIK = {
+        "yontemler": ["GC-MS", "LC-HRMS", "NMR"],
+        "referans_standart": "sertifika 2026-114",
+        "spektral_eslesme": "alıkonma zamanı ve tam kütle spektrumu uyumlu",
+        "ewa_kontrolu": "negatif", "euda_kontrolu": "negatif",
+        "literatur_taramasi": "negatif",
+    }
+
+    print("\n7. analitik kanit tam: kimlik beyani kurulur")
+    d = temel(referans_madde="JWH-018")
+    u = au.uyari(d, [], TAM_ANALITIK)
+    metin = " ".join(u["beyan"])
+    denetle("tespit edilmistir yazildi", "tespit edilmiştir" in metin, "")
+    denetle("kimlik duzeyi analitik",
+            u["kimlik_duzeyi"].startswith("analitik"), "")
+    denetle("yontemler beyanda", "GC-MS" in metin, "")
+
+    print("\n8. dis kaynaklar negatif: yenilik beyani kurulur")
+    denetle("yeni psikoaktif madde yazildi",
+            "yeni bir psikoaktif madde" in metin, "")
+    denetle("yenilik kapsamla sinirlandi",
+            "ilk kez üretildiğini göstermez" in metin,
+            "yenilik nitelemesi kapsamla sinirlandirilmali")
+    denetle("EWA/EUDA bildirim onerisi var",
+            any("erken uyarı sistem" in o for o in u["oneriler"]), "")
+
+    print("\n9. eksik analitik kanit: kimlik beyani kurulmaz")
+    eksik = dict(TAM_ANALITIK)
+    eksik.pop("referans_standart")
+    u2 = au.uyari(temel(referans_madde="JWH-018"), [], eksik)
+    metin2 = " ".join(u2["beyan"])
+    denetle("tespit edilmistir yazilmadi", "tespit edilmiştir" not in metin2, "")
+    denetle("eksik kosul onerilerde",
+            any("referans standart" in o for o in u2["oneriler"]), "")
+    denetle("yenilik yine kuruldu",
+            "yeni bir psikoaktif madde" in metin2,
+            "yenilik kimlik kosullarindan bagimsiz olmali")
+
+    print("\n10. dis kaynaklardan biri sorgulanmamis: yenilik kurulmaz")
+    y = dict(TAM_ANALITIK)
+    y["literatur_taramasi"] = "yapılmadı"
+    u3 = au.uyari(temel(referans_madde="JWH-018"), [], y)
+    metin3 = " ".join(u3["beyan"])
+    denetle("yenilik beyani yok", "yeni bir psikoaktif madde" not in metin3, "")
+    denetle("eksik sorgu onerilerde",
+            any("literatür" in o for o in u3["oneriler"]), "")
+
+    print("\n11. ad-yapi uyusmazligi analitik kanitla da kirilmaz")
+    d = temel(ad_yapi_capraz_kontrolu={"durum": "uyumsuz", "aciklama": ""},
+              referans_madde="JWH-018")
+    u4 = au.uyari(d, [], TAM_ANALITIK)
+    denetle("kimlik beyani bastirildi",
+            "tespit edilmiştir" not in " ".join(u4["beyan"]),
+            "uyusmazlikta analitik kanit kimlik beyani kurmamali")
+
+    print("\n12. uygulanmis yontem yeniden onerilmez")
+    denetle("NMR tekrar onerilmedi",
+            not any(o.startswith("Tam yapı aydınlatması") for o in u["oneriler"]),
+            "NMR ve HRMS uygulanmisken yeniden onerilmemeli")
 
     print()
     if hata:
