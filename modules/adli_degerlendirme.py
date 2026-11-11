@@ -1,311 +1,388 @@
 """
 Adli kimyasal ön değerlendirme modülü.
 
-Numune bulgularını JSON'dan okur, kanıt düzeyini belirtir ve doğrulama
-gerektiren durumları işaretler. Kanıtlanmamış üretim yolu veya "yeni madde"
-sonucu üretmez.
+Kurulum:
+    pip install rdkit
 
-Stereojenik merkez sayısı, bildirilen alandan değil referans yapıdan
-hesaplanır (modules/forensic_checks.py). Bildirilen değer yapıdan hesaplanandan
-farklıysa bu, kendi başına bir bulgu olarak raporlanır: tek bir rakam hatası
-rasemizasyon değerlendirmesini tersine çevirebildiği için, sayının elle
-girilmesine güvenilmez. Referans yapı çözülemezse bildirilen değer kullanılır
-ve çıktıda bunun doğrulanmadığı belirtilir.
+Kullanım:
+    python adli_modul.py numune.json
+
+Bu program:
+- Yalnızca kullanıcı tarafından sağlanan yapıyı inceler.
+- Yeni yapı veya sentez yöntemi üretmez.
+- Girilen analitik kanıtları doğrulamış gibi davranmaz.
 """
+
 import json
-import os
 import sys
 from pathlib import Path
 
-_BURASI = os.path.dirname(os.path.abspath(__file__))
+from rdkit import Chem
 
 
-def _yukle(ad, dosya):
-    import importlib.util
-    yol = os.path.join(_BURASI, dosya)
-    spec = importlib.util.spec_from_file_location(ad, yol)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+KATEGORILER = {
+    "izotopik_farklilik": "İzotopik farklılık",
+    "rasemizasyon": "Rasemizasyon iddiası",
+    "epimerizasyon": "Epimerizasyon iddiası",
+    "stereoizomerlik": "Diğer stereoizomerlik",
+    "geometrik_izomerlik": "Geometrik izomerlik",
+    "konstitusyonel_izomerlik": "Konstitüsyonel izomerlik",
+    "tautomerlesme": "Tautomerleşme",
+    "element_ikamesi": "Element bileşimi / ikame farklılığı",
+    "fonksiyonel_grup_donusumu": "Fonksiyonel grup dönüşümü",
+    "oksidasyon_indirgenme": "Oksidasyon / indirgenme",
+    "hidroliz": "Hidroliz",
+    "kondenzasyon": "Kondenzasyon",
+    "katilma": "Katılma",
+    "eliminasyon": "Eliminasyon",
+    "substitusyon": "Sübstitüsyon",
+    "halka_acilmasi": "Halka açılması",
+    "halka_kapanmasi": "Halka kapanması",
+    "parcalanma": "Parçalanma",
+    "oligomerlesme_polimerlesme": "Oligomerleşme / polimerleşme",
+    "protonlanma": "Protonlanma durumu",
+    "tuz_olusumu": "Tuz oluşumu",
+    "solvat_hidrat": "Solvat / hidrat",
+    "bozunma": "Bozunma",
+    "konformasyon": "Konformasyon farklılığı",
+    "polimorfizm": "Polimorfizm",
+    "amorf_kristalin": "Amorf / kristalin durum",
+    "analitik_artefakt": "Analitik artefakt olasılığı",
+}
+
+KATI_HAL_KATEGORILERI = {
+    "polimorfizm",
+    "amorf_kristalin",
+    "solvat_hidrat",
+}
 
 
-try:
-    _fc = _yukle('_fc', 'forensic_checks.py')
-    _chem = _yukle('_chem', 'cheminformatics.py')
-except Exception:                                    # pragma: no cover
-    _fc = _chem = None
+def metin_kontrolu(deger, alan):
+    if not isinstance(deger, str) or not deger.strip():
+        raise ValueError(f"{alan}: boş olmayan metin gerekli.")
+    return deger.strip()
 
 
-def referans_yapiyi_coz(veri):
-    """
-    Referans maddenin yapısını bulur: önce numunede verilen SMILES, sonra
-    referans kümesindeki ad veya görünen ad. Bulunamazsa None döner.
-    """
-    smi = veri.get('referans_yapi')
-    if smi:
-        return smi, 'numune dosyasında verilen yapı'
-    if _chem is None:
-        return None, None
-    ad = veri['referans_madde'].strip().lower()
-    for anahtar, (yapi, cid, gorunen) in _chem.KNOWN_SUBSTANCE_SMILES.items():
-        if ad == anahtar.lower() or ad == gorunen.split(' (')[0].lower():
-            return yapi, f'referans kümesi kaydı: {anahtar}'
-    return None, None
+def yapidan_ozellikler(smiles):
+    molekul = Chem.MolFromSmiles(smiles)
 
+    if molekul is None:
+        raise ValueError("SMILES çözümlenemedi; yapı doğrulanmalıdır.")
 
-def stereojenik_merkez_dogrula(veri):
-    """
-    Stereojenik merkez sayısını yapıdan hesaplar ve bildirilen değerle
-    karşılaştırır. Döner: (kullanilacak_sayi, kaynak, tutarsizlik_notu).
-    """
-    bildirilen = veri['stereojenik_merkez_sayisi']
-    yapi, nereden = referans_yapiyi_coz(veri)
-    if yapi is None or _fc is None:
-        return bildirilen, 'bildirilen değer (yapıdan doğrulanmadı)', None
-    try:
-        hesaplanan = _fc.stereocentres(yapi)
-    except Exception:
-        return bildirilen, 'bildirilen değer (yapı okunamadı)', None
-    if hesaplanan == bildirilen:
-        return hesaplanan, f'yapıdan hesaplandı ({nereden})', None
-    return hesaplanan, f'yapıdan hesaplandı ({nereden})', {
-        'kategori': 'Girdi tutarsızlığı',
-        'durum': 'Bildirilen stereojenik merkez sayısı yapıyla uyuşmuyor',
-        'aciklama': (
-            f'Numune dosyasında {bildirilen} bildirilmiş, referans yapıdan '
-            f'{hesaplanan} hesaplanmıştır. Değerlendirme hesaplanan değerle '
-            'yapılmıştır. Madde kimliği ve girdi kontrol edilmelidir.'
+    merkezler = Chem.FindMolChiralCenters(
+        molekul,
+        includeUnassigned=True,
+        useLegacyImplementation=False,
+    )
+
+    return {
+        "olasi_tetrahedral_stereomerkez_sayisi": len(merkezler),
+        "stereomerkez_atom_indeksleri": [
+            atom_indeksi for atom_indeksi, _ in merkezler
+        ],
+        "atanmamis_stereomerkez_sayisi": sum(
+            1 for _, etiket in merkezler if etiket == "?"
         ),
     }
 
 
-GEREKLI_ALANLAR = {
-    "numune_kodu": str,
-    "referans_madde": str,
-    "stereojenik_merkez_sayisi": int,
-    "kimlik_dogrulandi": bool,
-    "bulgular": dict,
-    "kaynaklar": list,
-}
-
-BILINEN_BULGULAR = {
-    "izotop_farki",
-    "enantiyomer_orani_farki",
-    "yapisal_izomer_kaniti",
-    "bozunma_kaniti",
-    "analitik_artefakt_olasiligi",
-    "uretim_kaydiyla_bagimsiz_dogrulama",
-}
+def _referans_kumesi():
+    """Referans yapı koleksiyonunu yükler; yoksa None döner."""
+    import importlib.util
+    import os
+    yol = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "cheminformatics.py")
+    try:
+        spec = importlib.util.spec_from_file_location("_chem", yol)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.KNOWN_SUBSTANCE_SMILES
+    except Exception:
+        return None
 
 
-def veri_dogrula(veri):
+def ad_yapi_capraz_kontrol(referans_madde, referans_smiles):
+    """
+    Bildirilen madde adı referans kümesinde varsa, girilen yapının o maddeye
+    ait olup olmadığını InChIKey bağlanma katmanı üzerinden karşılaştırır.
+
+    Modül kendi uyarısında yanlış yapı girilmesi riskini belirtiyor; bu
+    kontrol, ad bilindiğinde o riski ortadan kaldırır. Ad referans kümesinde
+    yoksa karşılaştırma yapılamaz ve bu da raporlanır.
+    """
+    kume = _referans_kumesi()
+    if kume is None:
+        return {"durum": "yapılamadı", "aciklama":
+                "Referans koleksiyonu yüklenemedi; ad ile yapı "
+                "karşılaştırılamadı."}
+    ad = (referans_madde or "").strip().lower()
+    beklenen = None
+    for anahtar, (yapi, _cid, gorunen) in kume.items():
+        if ad == anahtar.lower() or ad == gorunen.split(" (")[0].lower():
+            beklenen = (anahtar, yapi)
+            break
+    if beklenen is None:
+        return {"durum": "kapsam dışı", "aciklama":
+                "Bildirilen madde adı referans koleksiyonunda yok; girilen "
+                "yapı ad ile karşılaştırılamadı. Bu, maddenin yeni olduğunu "
+                "göstermez."}
+    try:
+        a = Chem.MolToInchiKey(Chem.MolFromSmiles(beklenen[1]))
+        b = Chem.MolToInchiKey(Chem.MolFromSmiles(referans_smiles))
+    except Exception:
+        return {"durum": "yapılamadı", "aciklama":
+                "Yapılar karşılaştırılamadı."}
+    if a.split("-")[0] == b.split("-")[0]:
+        return {"durum": "uyumlu", "aciklama":
+                "Girilen yapı, bildirilen madde adının referans kaydıyla "
+                "uyumludur."}
+    return {"durum": "UYUMSUZ", "aciklama":
+            "Girilen yapı, bildirilen madde adının referans kaydıyla "
+            "uyuşmuyor. Yapısal kontroller girilen yapıya uygulanmıştır; "
+            "madde kimliği ve girdi doğrulanana kadar bu rapordaki "
+            "değerlendirmeler kullanılmamalıdır."}
+
+
+def girdi_dogrula(veri):
     if not isinstance(veri, dict):
-        raise ValueError("Dosyanın kök öğesi bir JSON nesnesi olmalıdır.")
+        raise ValueError("JSON kökü bir nesne olmalıdır.")
 
-    for alan, beklenen_tur in GEREKLI_ALANLAR.items():
-        if alan not in veri:
-            raise ValueError(f"Zorunlu alan eksik: {alan}")
+    for alan in ("numune_kodu", "referans_madde", "referans_smiles"):
+        metin_kontrolu(veri.get(alan), alan)
 
-        if type(veri[alan]) is not beklenen_tur:
-            raise ValueError(
-                f"{alan} alanının türü {beklenen_tur.__name__} olmalıdır."
-            )
+    if not isinstance(veri.get("kimlik_dogrulandi"), bool):
+        raise ValueError("kimlik_dogrulandi true/false olmalıdır.")
 
-    if not veri["numune_kodu"].strip():
-        raise ValueError("Numune kodu boş olamaz.")
+    if not isinstance(veri.get("bulgular"), list):
+        raise ValueError("bulgular bir liste olmalıdır.")
 
-    if not veri["referans_madde"].strip():
-        raise ValueError("Referans madde boş olamaz.")
-
-    if veri["stereojenik_merkez_sayisi"] < 0:
-        raise ValueError("Stereojenik merkez sayısı negatif olamaz.")
-
-    for ad, deger in veri["bulgular"].items():
-        if ad not in BILINEN_BULGULAR:
-            raise ValueError(f"Tanınmayan bulgu alanı: {ad}")
-        if type(deger) is not bool:
-            raise ValueError(f"{ad} alanı true veya false olmalıdır.")
+    if not isinstance(veri.get("kaynaklar"), list):
+        raise ValueError("kaynaklar bir liste olmalıdır.")
 
     for kaynak in veri["kaynaklar"]:
-        if not isinstance(kaynak, str):
-            raise ValueError("Kaynakların her biri metin olmalıdır.")
+        metin_kontrolu(kaynak, "kaynak")
+
+    for sira, bulgu in enumerate(veri["bulgular"], start=1):
+        if not isinstance(bulgu, dict):
+            raise ValueError(f"{sira}. bulgu nesne olmalıdır.")
+
+        kategori = metin_kontrolu(
+            bulgu.get("kategori"),
+            f"{sira}. bulgu kategorisi",
+        )
+
+        if kategori not in KATEGORILER:
+            raise ValueError(
+                f"{sira}. bulguda bilinmeyen kategori: {kategori}"
+            )
+
+        metin_kontrolu(
+            bulgu.get("gozlem"),
+            f"{sira}. bulgu gözlemi",
+        )
+
+        metin_kontrolu(
+            bulgu.get("yontem"),
+            f"{sira}. bulgu analiz yöntemi",
+        )
+
+        metin_kontrolu(
+            bulgu.get("veri_referansi"),
+            f"{sira}. bulgu veri referansı",
+        )
 
     return veri
 
 
-def bulgu_var(veri, ad):
-    return veri["bulgular"].get(ad, False)
+def kategori_degerlendir(bulgu, ozellikler):
+    kategori = bulgu["kategori"]
+    merkez_sayisi = ozellikler[
+        "olasi_tetrahedral_stereomerkez_sayisi"
+    ]
+
+    durum = "Analitik bulgu bildirildi; dönüşüm doğrulanmadı."
+    uyari = (
+        "Gözlem, analitik yöntem ve veri referansı kullanıcı tarafından "
+        "bildirilmiştir; program ham veriyi bağımsız olarak doğrulamaz."
+    )
+
+    if kategori == "rasemizasyon":
+        if merkez_sayisi == 0:
+            durum = (
+                "Girilen referans yapıda tetrahedral rasemizasyon "
+                "ön koşulu gösterilemedi."
+            )
+            uyari = (
+                "Olası tetrahedral stereomerkez hesaplanmadı. "
+                "Madde kimliği, SMILES doğruluğu ve tetrahedral olmayan "
+                "stereojenite ayrıca incelenmelidir. Enantiyomer oranı "
+                "iddiası doğrudan kabul edilmemelidir."
+            )
+        else:
+            durum = (
+                "Yapısal ön koşul mevcut; rasemizasyon kanıtlanmadı."
+            )
+            uyari = (
+                "Olası stereomerkez bulunması veya farklı enantiyomer "
+                "oranı gözlenmesi, rasemizasyonun gerçekleştiğini ya da "
+                "üretim yolunu tek başına kanıtlamaz."
+            )
+
+    elif kategori == "epimerizasyon":
+        if merkez_sayisi < 2:
+            durum = (
+                "Girilen referans yapıda epimerizasyon için gerekli "
+                "çoklu tetrahedral merkez ön koşulu gösterilemedi."
+            )
+        else:
+            durum = (
+                "Yapısal ön koşul mevcut; epimerizasyon kanıtlanmadı."
+            )
+
+        uyari = (
+            "Epimerizasyon iddiası için ilgili merkezlerdeki "
+            "stereokimyasal farkın ayrıca gösterilmesi gerekir. "
+            "Tetrahedral olmayan stereojenite bu kontrolde kapsanmaz."
+        )
+
+    elif kategori == "stereoizomerlik":
+        if merkez_sayisi == 0:
+            durum = (
+                "Tetrahedral stereomerkez hesaplanmadı; diğer "
+                "stereojenite türleri dışlanamaz."
+            )
+        else:
+            durum = (
+                "Tetrahedral stereojenite olasılığı mevcut; "
+                "örnekler arası fark doğrulanmadı."
+            )
+
+    elif kategori == "analitik_artefakt":
+        durum = "Artefakt olasılığı bildirildi; bağımsız madde kaydı askıda."
+        uyari = (
+            "Addukt, kaynak içi parçalanma ve numune hazırlama etkileri "
+            "kontrol edilmeden sinyal ayrı bir bileşik sayılmamalıdır."
+        )
+
+    elif kategori in KATI_HAL_KATEGORILERI:
+        durum = (
+            "Katı hâl / bileşim farklılığı iddiası; "
+            "yeni kovalent yapı sonucuna varılamaz."
+        )
+        uyari = (
+            "Katı hâl farklılığı, tek başına yeni bir molekül "
+            "veya belirli bir üretim yolu göstermez."
+        )
+
+    elif kategori == "konformasyon":
+        durum = "Konformasyon farklılığı iddiası; yeni bağ yapısı gösterilmedi."
+        uyari = (
+            "Konformerler ile ayrılabilir, kararlı atropizomerler "
+            "gerektiğinde ayrıca değerlendirilmelidir."
+        )
+
+    elif kategori in {"protonlanma", "tuz_olusumu"}:
+        durum = (
+            "Yük durumu / karşı iyon farklılığı iddiası; "
+            "yeni kovalent yapı gösterilmedi."
+        )
+
+    return {
+        "kategori": KATEGORILER[kategori],
+        "gozlem": bulgu["gozlem"],
+        "analiz_yontemi": bulgu["yontem"],
+        "veri_referansi": bulgu["veri_referansi"],
+        "durum": durum,
+        "uyari": uyari,
+    }
 
 
 def degerlendir(veri):
-    sonuclar = []
-    uyarilar = []
+    ozellikler = yapidan_ozellikler(veri["referans_smiles"])
+    capraz = ad_yapi_capraz_kontrol(veri["referans_madde"],
+                                    veri["referans_smiles"])
 
-    merkez, merkez_kaynagi, tutarsizlik = stereojenik_merkez_dogrula(veri)
-    if tutarsizlik:
-        sonuclar.append(tutarsizlik)
-    if 'doğrulanmadı' in merkez_kaynagi or 'okunamadı' in merkez_kaynagi:
-        uyarilar.append(
-            'Stereojenik merkez sayısı referans yapıdan doğrulanamamıştır; '
-            'bildirilen değer kullanılmıştır. Numuneye referans yapı (SMILES) '
-            'eklenmesi önerilir.'
-        )
+    sonuclar = []
+    for bulgu in veri["bulgular"]:
+        sonuclar.append(kategori_degerlendir(bulgu, ozellikler))
+
+    genel_uyarilar = [
+        (
+            "RDKit yalnızca sağlanan SMILES yapısını değerlendirir. "
+            "Yanlış yapı girilirse yapısal kontrol de yanlış yapıya "
+            "uygulanır; referans kimliği ayrıca doğrulanmalıdır."
+        ),
+        (
+            "Stereomerkez hesabı, bütün stereojenite biçimlerini veya "
+            "bir merkezin deney koşullarında rasemize olup olmayacağını "
+            "belirlemez."
+        ),
+        (
+            "Bildirilen analitik bulgular bağımsız olarak doğrulanmadı. "
+            "Bir kimyasal farklılık, üretim yolu veya yeni madde "
+            "tespitini tek başına kanıtlamaz."
+        ),
+    ]
+
+    if capraz["durum"] == "UYUMSUZ":
+        genel_uyarilar.insert(0, "AD / YAPI UYUMSUZLUĞU — " + capraz["aciklama"])
+    elif capraz["durum"] != "uyumlu":
+        genel_uyarilar.append(capraz["aciklama"])
 
     if not veri["kimlik_dogrulandi"]:
-        uyarilar.append(
-            "Referansla kimlik eşleşmesi doğrulanmamıştır. "
-            "Dönüşüm değerlendirmeleri ön bulgu niteliğindedir."
-        )
-
-    if bulgu_var(veri, "izotop_farki"):
-        sonuclar.append({
-            "kategori": "İzotopik farklılık",
-            "durum": "Gözlenen fark; neden belirlenemiyor",
-            "aciklama": (
-                "Bildirilen izotopik fark ayrıca doğrulanmalıdır. "
-                "Bu bulgu tek başına üretim yöntemi göstermez."
-            ),
-        })
-
-    if bulgu_var(veri, "enantiyomer_orani_farki"):
-        if merkez == 0:
-            sonuclar.append({
-                "kategori": "Rasemizasyon iddiası",
-                "durum": "Girilen yapısal bilgiyle uyumsuz",
-                "aciklama": (
-                    "Referans yapıda stereojenik merkez bulunmamaktadır; "
-                    "rasemizasyon bu yapı için geçerli bir açıklama değildir. "
-                    "Madde kimliği ve stereokimyasal tanım kontrol edilmelidir."
-                ),
-            })
-        else:
-            sonuclar.append({
-                "kategori": "Stereokimyasal farklılık",
-                "durum": "Enantiyomer oranı farkı bildirildi",
-                "aciklama": (
-                    "Oran farkı rasemizasyonla uyumlu olabilir; ancak "
-                    "tek başına rasemizasyonu veya üretim yolunu kanıtlamaz. "
-                    "Numune geçmişi ve alternatif açıklamalar incelenmelidir."
-                ),
-            })
-
-    if bulgu_var(veri, "yapisal_izomer_kaniti"):
-        sonuclar.append({
-            "kategori": "Yapısal izomerlik",
-            "durum": "İzomerlik yönünde bulgu bildirildi",
-            "aciklama": (
-                "İzomerin kesin kimliği ve referanstan ayrımı, "
-                "kullanılan yöntemlerin seçiciliğine göre değerlendirilmelidir."
-            ),
-        })
-
-    if bulgu_var(veri, "bozunma_kaniti"):
-        sonuclar.append({
-            "kategori": "Bozunma",
-            "durum": "Bozunma yönünde bulgu bildirildi",
-            "aciklama": (
-                "Saklama, taşıma ve numune hazırlama süreçlerinin "
-                "bulguya etkisi araştırılmalıdır."
-            ),
-        })
-
-    if bulgu_var(veri, "analitik_artefakt_olasiligi"):
-        uyarilar.append(
-            "Analitik artefakt olasılığı bildirilmiştir. "
-            "İlgili sinyal, bağımsız bir madde olarak kaydedilmeden "
-            "önce uygun kontrollerle değerlendirilmelidir."
-        )
-
-    if bulgu_var(veri, "uretim_kaydiyla_bagimsiz_dogrulama"):
-        uretim_kokeni = (
-            "Bağımsız üretim kaydı bulunduğu bildirildi. "
-            "Kaydın numuneyle bağlantısı ve doğruluğu uzman tarafından "
-            "ayrıca incelenmelidir."
-        )
-    else:
-        uretim_kokeni = (
-            "Üretim yolu belirlenemiyor. Analitik farklılıklar "
-            "tek başına belirli bir üretim yöntemini kanıtlamaz."
-        )
-
-    if not sonuclar:
-        uyarilar.append(
-            "Değerlendirilebilir bir farklılık bildirilmemiştir. "
-            "Bu sonuç, numunede farklılık bulunmadığını kanıtlamaz."
+        genel_uyarilar.append(
+            "Referans madde kimliği doğrulanmış olarak bildirilmedi."
         )
 
     if not veri["kaynaklar"]:
-        uyarilar.append(
-            "Kaynak sağlanmadı. Literatür taraması yapıldığı veya "
-            "maddenin yeni olduğu iddia edilmemelidir."
+        genel_uyarilar.append(
+            "Kaynak sağlanmadı; literatür veya patent yeniliği "
+            "hakkında sonuç çıkarılamaz."
         )
 
-    uyarilar.append(
-        "Bu çıktı karar desteğidir; nihai adli kanaat, yetkili uzmanın "
-        "doğrulanmış verilerle yapacağı değerlendirmeye bağlıdır."
-    )
+    if not veri["bulgular"]:
+        genel_uyarilar.append(
+            "Değerlendirilecek analitik bulgu sağlanmadı."
+        )
 
     return {
         "numune_kodu": veri["numune_kodu"],
         "referans_madde": veri["referans_madde"],
-        "stereojenik_merkez_sayisi": merkez,
-        "stereojenik_merkez_kaynagi": merkez_kaynagi,
+        "referans_smiles": veri["referans_smiles"],
         "kimlik_durumu": (
             "Doğrulandığı bildirildi"
             if veri["kimlik_dogrulandi"]
             else "Doğrulanmadı"
         ),
-        "degerlendirmeler": sonuclar,
-        "uretim_kokeni": uretim_kokeni,
-        "uyarilar": uyarilar,
+        "yapidan_hesaplanan_ozellikler": ozellikler,
+        "ad_yapi_capraz_kontrolu": capraz,
+        "bulgu_degerlendirmeleri": sonuclar,
+        "uretim_kokeni": (
+            "Bu girdilerle belirlenemiyor. Ayrı ve doğrulanabilir "
+            "köken kanıtları gerekir."
+        ),
+        "genel_uyarilar": genel_uyarilar,
         "kaynaklar": veri["kaynaklar"],
+        "rapor_durumu": ("Girdi tutarsız — kullanılmamalıdır"
+                         if capraz["durum"] == "UYUMSUZ"
+                         else "Uzman incelemesi gerektiren ön değerlendirme"),
     }
 
 
-def rapor_yazdir(rapor):
-    print("\nADLİ KİMYASAL ÖN DEĞERLENDİRME")
-    print("=" * 42)
-    print("Numune:", rapor["numune_kodu"])
-    print("Referans:", rapor["referans_madde"])
-    print("Kimlik durumu:", rapor["kimlik_durumu"])
-    print("Stereojenik merkez:", rapor["stereojenik_merkez_sayisi"],
-          "(%s)" % rapor["stereojenik_merkez_kaynagi"])
-
-    print("\nDEĞERLENDİRMELER")
-    for sonuc in rapor["degerlendirmeler"]:
-        print(f"\n- {sonuc['kategori']}")
-        print("  Durum:", sonuc["durum"])
-        print("  Açıklama:", sonuc["aciklama"])
-
-    print("\nÜRETİM KÖKENİ")
-    print(rapor["uretim_kokeni"])
-
-    print("\nUYARILAR")
-    for uyari in rapor["uyarilar"]:
-        print("-", uyari)
-
-    print("\nKAYNAKLAR")
-    for kaynak in rapor["kaynaklar"]:
-        print("-", kaynak)
-
-
 def main():
-    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--json"):
-        print("Kullanım: python adli_degerlendirme.py numune.json [--json]")
+    if len(sys.argv) != 2:
+        print("Kullanım: python adli_modul.py numune.json")
         sys.exit(1)
 
     try:
         dosya = Path(sys.argv[1])
         veri = json.loads(dosya.read_text(encoding="utf-8"))
-        veri_dogrula(veri)
+        girdi_dogrula(veri)
         rapor = degerlendir(veri)
-        if len(sys.argv) == 3:
-            print(json.dumps(rapor, ensure_ascii=False, indent=2))
-        else:
-            rapor_yazdir(rapor)
+        print(json.dumps(rapor, ensure_ascii=False, indent=2))
 
-    except (OSError, json.JSONDecodeError, ValueError) as hata:
-        print("HATA:", hata, file=sys.stderr)
+    except (OSError, ValueError, json.JSONDecodeError) as hata:
+        print(f"HATA: {hata}", file=sys.stderr)
         sys.exit(1)
 
 

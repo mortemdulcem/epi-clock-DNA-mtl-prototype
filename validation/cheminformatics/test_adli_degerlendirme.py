@@ -2,14 +2,9 @@
 """
 Tests for the forensic assessment module.
 
-The module's conclusions must not depend on a number typed by the analyst. The
-stereogenic centre count is computed from the reference structure; a declared
-value that disagrees is reported as its own finding and the computed value is
-used.
-
 Run:  python validation/cheminformatics/test_adli_degerlendirme.py
 """
-import importlib.util, json, os, sys
+import importlib.util, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 spec = importlib.util.spec_from_file_location('adli', os.path.join(ROOT, 'modules', 'adli_degerlendirme.py'))
@@ -28,63 +23,76 @@ def check(label, got, want):
 
 def sample(**kw):
     base = {'numune_kodu': 'T-1', 'referans_madde': 'JWH-018',
-            'stereojenik_merkez_sayisi': 0, 'kimlik_dogrulandi': True,
-            'bulgular': {'enantiyomer_orani_farki': True}, 'kaynaklar': ['test']}
+            'referans_smiles': 'CCCCCn1cc(C(=O)c2cccc3ccccc23)c2ccccc21',
+            'kimlik_dogrulandi': True,
+            'bulgular': [{'kategori': 'rasemizasyon', 'gozlem': 'g',
+                          'yontem': 'y', 'veri_referansi': 'r'}],
+            'kaynaklar': ['k']}
     base.update(kw)
     return base
 
 
-def categories(rep):
-    return [d['kategori'] for d in rep['degerlendirmeler']]
-
-
-# the count comes from the structure, not from the declared field
+# the stereocentre count comes from the structure; there is no declared field
 rep = adli.degerlendir(sample())
-check('count resolved from the reference set', rep['stereojenik_merkez_sayisi'], 0)
-check('racemisation claim rejected on a structure with no centre',
-      'Rasemizasyon iddiası' in categories(rep), True)
+check('count computed from the supplied structure',
+      rep['yapidan_hesaplanan_ozellikler']['olasi_tetrahedral_stereomerkez_sayisi'], 0)
+check('racemisation precondition not shown',
+      rep['bulgu_degerlendirmeleri'][0]['durum'].startswith('Girilen referans yapıda'), True)
+check('no declared stereocentre field is accepted',
+      'stereojenik_merkez_sayisi' in rep, False)
 
-# a wrong declared value does not change the conclusion
-rep = adli.degerlendir(sample(stereojenik_merkez_sayisi=1))
-check('declared 1 against a computed 0 is still rejected',
-      'Rasemizasyon iddiası' in categories(rep), True)
-check('the discrepancy is reported as its own finding',
-      'Girdi tutarsızlığı' in categories(rep), True)
-check('the computed value is the one used', rep['stereojenik_merkez_sayisi'], 0)
+# unassigned centres are counted as possible centres
+rep = adli.degerlendir(sample(referans_madde='Bilinmeyen',
+                              referans_smiles='CC(N)Cc1ccccc1'))
+o = rep['yapidan_hesaplanan_ozellikler']
+check('a structure with one unassigned centre reports one possible centre',
+      (o['olasi_tetrahedral_stereomerkez_sayisi'], o['atanmamis_stereomerkez_sayisi']), (1, 1))
 
-# a structure supplied with the sample is used
-rep = adli.degerlendir(sample(referans_madde='Bilinmeyen', referans_yapi='CNC(C)Cc1ccccc1',
-                              stereojenik_merkez_sayisi=0))
-check('structure supplied in the sample file is used',
-      rep['stereojenik_merkez_sayisi'], 1)
-check('a structure with one centre allows the stereochemical reading',
-      'Stereokimyasal farklılık' in categories(rep), True)
-
-# no structure available: fall back, and say so
-rep = adli.degerlendir(sample(referans_madde='Bilinmeyen-X', stereojenik_merkez_sayisi=2))
-check('falls back to the declared value', rep['stereojenik_merkez_sayisi'], 2)
-check('the fallback is stated in the report',
-      any('doğrulanamamıştır' in u for u in rep['uyarilar']), True)
-
-# production origin is never asserted without an independent record
+# name and structure are cross-checked against the reference collection
 rep = adli.degerlendir(sample())
-check('production route is not asserted',
-      rep['uretim_kokeni'].startswith('Üretim yolu belirlenemiyor'), True)
+check('name and structure agree', rep['ad_yapi_capraz_kontrolu']['durum'], 'uyumlu')
 
-# an empty source list must block any novelty claim
+rep = adli.degerlendir(sample(referans_smiles='CN1CCC23C4Oc5c(O)ccc(CC1C2C=CC4O)c35'))
+check('a structure that is not the named substance is caught',
+      rep['ad_yapi_capraz_kontrolu']['durum'], 'UYUMSUZ')
+check('the report is marked unusable', rep['rapor_durumu'],
+      'Girdi tutarsız — kullanılmamalıdır')
+check('the mismatch leads the warnings',
+      rep['genel_uyarilar'][0].startswith('AD / YAPI UYUMSUZLUĞU'), True)
+
+rep = adli.degerlendir(sample(referans_madde='Kayıtta-Olmayan'))
+check('a name outside the collection is reported as out of scope, not as novel',
+      rep['ad_yapi_capraz_kontrolu']['durum'], 'kapsam dışı')
+
+# production origin is never asserted
+check('production route is never asserted',
+      adli.degerlendir(sample())['uretim_kokeni'].startswith('Bu girdilerle belirlenemiyor'), True)
+
+# absent sources block any novelty claim
 check('absent sources raise the novelty warning',
-      any('yeni olduğu iddia edilmemelidir' in u
-          for u in adli.degerlendir(sample(kaynaklar=[]))['uyarilar']), True)
+      any('yeniliği' in u for u in adli.degerlendir(sample(kaynaklar=[]))['genel_uyarilar']), True)
 
-# input validation still rejects malformed samples
+# output keys are ASCII, for downstream audit tooling
+keys = list(adli.degerlendir(sample())['bulgu_degerlendirmeleri'][0])
+check('finding keys are ASCII', all(k.isascii() for k in keys), True)
+
+# input validation
 for bad, label in [({'numune_kodu': 'T'}, 'missing required fields'),
-                   (sample(bulgular={'bilinmeyen_alan': True}), 'unknown finding field'),
-                   (sample(stereojenik_merkez_sayisi=-1), 'negative centre count')]:
+                   (sample(bulgular=[{'kategori': 'yok', 'gozlem': 'g', 'yontem': 'y',
+                                      'veri_referansi': 'r'}]), 'unknown category'),
+                   (sample(bulgular=[{'kategori': 'rasemizasyon', 'gozlem': 'g'}]),
+                    'a finding without method or data reference')]:
     try:
-        adli.veri_dogrula(bad)
+        adli.girdi_dogrula(bad)
         check('rejects %s' % label, 'accepted', 'ValueError')
     except ValueError:
         check('rejects %s' % label, 'ValueError', 'ValueError')
+
+try:
+    adli.yapidan_ozellikler('C1=CC=C(')
+    check('an unparseable structure raises', 'no exception', 'ValueError')
+except ValueError:
+    check('an unparseable structure raises', 'ValueError', 'ValueError')
 
 print('\n%s' % ('all checks passed' if not failures else 'FAILURES:\n  ' + '\n  '.join(failures)))
 sys.exit(0 if not failures else 1)

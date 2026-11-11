@@ -119,22 +119,32 @@ python validation/cheminformatics/test_forensic_checks.py
 ## Forensic assessment module
 
 `modules/adli_degerlendirme.py` reads sample findings from JSON and produces a
-conservative assessment: it classifies the reported difference, states the
-evidence level and flags what needs verification. It never asserts a production
-route or a novel substance.
+conservative assessment across 27 difference categories. Every finding must
+carry an observation, an analytical method and a data reference. The module
+records what was reported, checks the structural preconditions it can check,
+and leaves everything else as an unverified finding. It never asserts a
+production route or a novel substance, and absence from the sources provided is
+reported as outside their coverage rather than as novelty.
 
-Its first version took the stereogenic centre count as a field typed by the
-analyst, and the whole racemisation check rested on that number. Changing a
-single digit (0 to 1) turned "incompatible with the structure" into "compatible
-with racemisation". The count is now computed from the reference structure,
-resolved either from the reference set by substance name or from a `referans_yapi`
-SMILES supplied with the sample. A declared value that disagrees with the
-computed one is reported as its own finding and the computed value is used.
-Where no structure can be resolved, the declared value is used and the report
-says it was not verified.
+The stereogenic centre count is computed from the supplied structure; there is
+no declared field for it, because a number typed by the analyst can invert the
+racemisation reading. Unassigned centres are counted as possible centres.
+
+Three defects were fixed on integration:
+
+* The module's own warning says that a wrong structure would be checked as if
+  it were the right one and that identity must be verified separately — but it
+  did not verify it, although it can. When the declared substance name is in
+  the reference collection, the supplied structure is now compared against that
+  record on the connectivity layer of the InChIKey. A mismatch leads the
+  warnings and marks the whole report unusable. A name outside the collection
+  is reported as out of scope, never as novelty.
+* An unused constant was removed.
+* Output keys were mixed ASCII and non-ASCII; the finding keys are now ASCII
+  throughout, for the audit chain and downstream tooling.
 
 ```
-python modules/adli_degerlendirme.py examples/numune_ornek.json [--json]
+python modules/adli_degerlendirme.py examples/numune_ornek.json
 python validation/cheminformatics/test_adli_degerlendirme.py
 ```
 
