@@ -297,8 +297,29 @@ def kategori_degerlendir(bulgu, ozellikler):
     }
 
 
-def degerlendir(veri):
+def _kontrol_statusu(smiles, calistir):
+    """Kontrol statüsü sorgusu; ağ yoksa veya kapalıysa bunu bildirir."""
+    if not calistir:
+        return {"durum": "sorgulanmadı",
+                "aciklama": "Kontrol kaydı sorgusu bu çalıştırmada kapalıydı."}
+    try:
+        import importlib.util
+        import os
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "kontrol_statusu.py")
+        spec = importlib.util.spec_from_file_location("_ks", yol)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.kontrol_statusu(smiles)
+    except Exception as hata:
+        return {"durum": "sorgulanamadı", "aciklama": str(hata),
+                "yorum_kurali": "Sorgu yapılamaması, maddenin kontrolsüz "
+                                "olduğunu göstermez."}
+
+
+def degerlendir(veri, kontrol_sorgusu=True):
     ozellikler = yapidan_ozellikler(veri["referans_smiles"])
+    kontrol = _kontrol_statusu(veri["referans_smiles"], kontrol_sorgusu)
     capraz = ad_yapi_capraz_kontrol(veri["referans_madde"],
                                     veri["referans_smiles"])
 
@@ -323,6 +344,20 @@ def degerlendir(veri):
             "tespitini tek başına kanıtlamaz."
         ),
     ]
+
+    if kontrol.get("durum") == "kontrol kaydı bulundu":
+        genel_uyarilar.append(
+            "Yapı, sorgulanan düzenleyici kayıtta kontrol altında "
+            "bildirilmiştir; numunenin bulunduğu ülkenin mevzuatı ayrıca "
+            "kontrol edilmelidir."
+        )
+    elif kontrol.get("durum") == "sorgulanan kaynaklarda kayıt bulunamadı":
+        genel_uyarilar.append(
+            "Sorgulanan kayıtlarda kontrol beyanı bulunamadı. Bu bulgu "
+            "maddenin yeni veya kontrolsüz olduğunu GÖSTERMEZ; elle kontrol "
+            "gerektiren kayıtlar (EUDA/EU Erken Uyarı Sistemi, INCB listeleri, "
+            "UNODC EWA ve ulusal mevzuat) ayrıca taranmalıdır."
+        )
 
     if capraz["durum"] == "UYUMSUZ":
         genel_uyarilar.insert(0, "AD / YAPI UYUMSUZLUĞU — " + capraz["aciklama"])
@@ -356,6 +391,7 @@ def degerlendir(veri):
         ),
         "yapidan_hesaplanan_ozellikler": ozellikler,
         "ad_yapi_capraz_kontrolu": capraz,
+        "kontrol_statusu": kontrol,
         "bulgu_degerlendirmeleri": sonuclar,
         "uretim_kokeni": (
             "Bu girdilerle belirlenemiyor. Ayrı ve doğrulanabilir "

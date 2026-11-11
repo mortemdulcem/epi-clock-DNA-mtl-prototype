@@ -148,6 +148,29 @@ python modules/adli_degerlendirme.py examples/numune_ornek.json
 python validation/cheminformatics/test_adli_degerlendirme.py
 ```
 
+## Control status
+
+`modules/kontrol_statusu.py` asks whether a structure is on record as
+controlled. The query is keyed on the structure, not on a name: SMILES to
+InChIKey to the PubChem compound record to its Regulatory Information section,
+which carries the schedule statement and its citation (for example the DEA
+schedule with its reference into 21 CFR 1308.11-1308.15).
+
+The registries that publish only aggregate figures rather than a machine
+readable per-substance list — the EU Early Warning System and EUDA, the INCB
+Yellow and Green Lists, the UNODC Early Warning Advisory, and national
+legislation — cannot be queried programmatically. The module lists them in
+every report as records requiring a manual check, so that what was and was not
+consulted is explicit.
+
+Absence is never reported as novelty. Where no control statement is found, the
+report states that the sources consulted held none on that date, together with
+the rule that this does not show the substance to be new or uncontrolled. The
+query date and the sources consulted are part of the report.
+
+The assessment module carries this section in its output and can be run with
+the lookup switched off (`kontrol_sorgusu=False`) where there is no network.
+
 ## Scope
 
 This validates structural classification: given a structure, which class it

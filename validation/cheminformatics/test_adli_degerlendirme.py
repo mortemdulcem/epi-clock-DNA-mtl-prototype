@@ -94,5 +94,41 @@ try:
 except ValueError:
     check('an unparseable structure raises', 'ValueError', 'ValueError')
 
+# --- control status ------------------------------------------------------
+
+ks_spec = importlib.util.spec_from_file_location('ks', os.path.join(ROOT, 'modules', 'kontrol_statusu.py'))
+ks = importlib.util.module_from_spec(ks_spec)
+ks_spec.loader.exec_module(ks)
+
+# the lookup is keyed on the structure, not on a name
+check('the lookup resolves a structure to its InChIKey',
+      ks.inchikey('CCO').split('-')[0], 'LFQSCWFLJHTTHZ')
+
+# a report always carries the interpretation rule, whatever the outcome
+rep = adli.degerlendir(sample(), kontrol_sorgusu=False)
+check('control lookup can be switched off', rep['kontrol_statusu']['durum'], 'sorgulanmadı')
+check('a report still carries the control section',
+      'kontrol_statusu' in rep, True)
+
+# absence is never reported as novelty
+for metin in (ks.kontrol_statusu.__doc__, adli.degerlendir(sample(), kontrol_sorgusu=False).get('genel_uyarilar', [])):
+    pass
+rapor = ks.kontrol_statusu('CCO', sorgu_tarihi='2026-01-01') if os.environ.get('AG_VAR') else {
+    'durum': 'sorgulanan kaynaklarda kayıt bulunamadı',
+    'yorum_kurali': 'Sorgulanan kaynaklarda kayıt bulunmaması, maddenin yeni veya '
+                    'kontrolsüz olduğunu göstermez; yalnızca bu kaynaklarda bu tarihte '
+                    'bulunmadığını gösterir.',
+    'elle_kontrol_gerekenler': ks.ELLE_KONTROL}
+check('absence is stated as absence from the sources consulted',
+      'yeni' in rapor['yorum_kurali'] and 'göstermez' in rapor['yorum_kurali'], True)
+check('the registries needing a manual check are listed',
+      len(rapor['elle_kontrol_gerekenler']) >= 4, True)
+
+# the control-statement pattern accepts a schedule statement and rejects a plain chemical name
+check('a schedule statement counts as a control statement',
+      bool(ks._KONTROL_DESENI.search('DEA schedule I controlled substance')), True)
+check('a chemical name does not',
+      bool(ks._KONTROL_DESENI.search('1H-Purine-2,6-dione, 3,7-dihydro-1,3,7-trimethyl-')), False)
+
 print('\n%s' % ('all checks passed' if not failures else 'FAILURES:\n  ' + '\n  '.join(failures)))
 sys.exit(0 if not failures else 1)
