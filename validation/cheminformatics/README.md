@@ -116,6 +116,28 @@ An unparseable structure raises rather than returning a quiet answer.
 python validation/cheminformatics/test_forensic_checks.py
 ```
 
+## Forensic assessment module
+
+`modules/adli_degerlendirme.py` reads sample findings from JSON and produces a
+conservative assessment: it classifies the reported difference, states the
+evidence level and flags what needs verification. It never asserts a production
+route or a novel substance.
+
+Its first version took the stereogenic centre count as a field typed by the
+analyst, and the whole racemisation check rested on that number. Changing a
+single digit (0 to 1) turned "incompatible with the structure" into "compatible
+with racemisation". The count is now computed from the reference structure,
+resolved either from the reference set by substance name or from a `referans_yapi`
+SMILES supplied with the sample. A declared value that disagrees with the
+computed one is reported as its own finding and the computed value is used.
+Where no structure can be resolved, the declared value is used and the report
+says it was not verified.
+
+```
+python modules/adli_degerlendirme.py examples/numune_ornek.json [--json]
+python validation/cheminformatics/test_adli_degerlendirme.py
+```
+
 ## Scope
 
 This validates structural classification: given a structure, which class it
