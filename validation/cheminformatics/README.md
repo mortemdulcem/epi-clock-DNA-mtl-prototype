@@ -156,12 +156,16 @@ InChIKey to the PubChem compound record to its Regulatory Information section,
 which carries the schedule statement and its citation (for example the DEA
 schedule with its reference into 21 CFR 1308.11-1308.15).
 
-The registries that publish only aggregate figures rather than a machine
-readable per-substance list — the EU Early Warning System and EUDA, the INCB
-Yellow and Green Lists, the UNODC Early Warning Advisory, and national
-legislation — cannot be queried programmatically. The module lists them in
-every report as records requiring a manual check, so that what was and was not
-consulted is explicit.
+Alongside that, four INCB control lists are now queried locally through
+`modules/incb_listeleri.py` (see the next section). The match is keyed on CAS
+number first, since name matching is the weaker key, and the report states
+which route produced each match.
+
+The registries that publish only aggregate figures rather than a per-substance
+list — the EU Early Warning System and EUDA, the UNODC Early Warning Advisory,
+and national legislation — still cannot be queried programmatically. The module
+lists them in every report as records requiring a manual check, so that what
+was and was not consulted is explicit.
 
 Absence is never reported as novelty. Where no control statement is found, the
 report states that the sources consulted held none on that date, together with
@@ -170,6 +174,99 @@ query date and the sources consulted are part of the report.
 
 The assessment module carries this section in its output and can be run with
 the lookup switched off (`kontrol_sorgusu=False`) where there is no network.
+
+### Stereoisomers and salts
+
+An exact CAS match is not sufficient on its own. The INCB lists record a
+substance under one CAS number, usually one stereoisomer or the free base,
+while a seized sample may be a different isomer or a salt and so carry a
+different CAS. Ephedrine is the worked example: the Red List records
+299-42-3, and a different stereoisomer of the same structure carries
+321-97-1, so a naive exact match reports a controlled precursor as absent
+from the lists.
+
+Where the exact match finds nothing, the module therefore retrieves the
+PubChem records sharing the same connectivity (`same_connectivity`) and
+retries against their CAS numbers. Such a hit is reported at its own,
+weaker level — `ayni_baglanabilirlik` — and the status becomes "aynı
+bağlanabilirlikte kontrol kaydı bulundu" rather than a plain control
+finding. Whether salts and isomers fall within the scope of control is a
+legal determination under the applicable legislation, so the module flags
+the finding and does not decide it.
+
+## INCB control lists
+
+`modules/incb_listeleri.py` parses four published INCB documents, held in
+`data/incb/`, and exposes them through `oku`, `ara`, `cas_ile` and
+`tum_kayitlar`. Nothing is scraped: each document is the one the Board
+distributes, parsed locally, so a record can be cited with the edition it
+came from and the module works offline.
+
+| list | convention | edition | records |
+| --- | --- | --- | --- |
+| Yellow | 1961 Single Convention, narcotic drugs | 65th, July 2026 | 195 rows, 177 distinct substances |
+| Green | 1971 Convention, psychotropic substances | 36th, 2025 | 176 |
+| Red | 1988 Convention, Tables I and II (precursors) | 23rd, July 2025 | 48 |
+| New substances | 1971 Convention, CND 68th session | 2025 | 2 |
+
+The Yellow List yields more rows than substances because Schedule IV of the
+1961 Convention is a subset of Schedule I: a substance appears in both, so
+deduplication is keyed on code and schedule together rather than on code
+alone. Keying it on the code alone collapsed Schedule IV from 18 entries to
+1 during development. Each record also carries the full set of schedules
+its substance appears in.
+
+### Checks
+
+`test_incb_listeleri.py` runs offline and asserts record counts and schedule
+distributions, that every CAS number passes its check digit, that six known
+substances resolve to the expected list and schedule, and that four
+uncontrolled substances (caffeine, aspirin, paracetamol, atrazine) produce no
+match at all — the negative controls show the lookup is not a loose search
+that matches everything.
+
+Two parsing defects were found by the check-digit test and fixed. In the Green
+List the column positions taken from the header labels sit up to ten
+characters to the right of the data, so slicing at those positions removed the
+leading digit of every CAS number (`209414-07-3` was read as `09414-07-3`) and
+truncated the names; assignment is now done by splitting each row on runs of
+whitespace and placing each piece in the nearest column. Separately, the Red
+List marks the end of a record with the words `CAS number`, not with a
+number, because some entries read `n/a`; keying on the number dropped twelve
+scheduled glycidic acid esters.
+
+### Known limitations
+
+Two source defects remain, both reported rather than silently carried:
+
+- `3-Methoxyphencyclidine` prints as `72242-03-06`, a CAS number with a
+  footnote digit attached. Only one reading passes the check digit, so it is
+  repaired to `72242-03-6` and the source string is kept in `cas_kaynakta`.
+- `clonazolam` prints as `33887-0-4`, whose middle group is one digit short.
+  Three single-digit insertions pass the check digit — `33887-02-4`,
+  `33887-10-4` and `33887-60-4` — so the number is ambiguous and the module
+  refuses to choose: `cas` is left empty and the source string is kept in
+  `cas_ham`. The record is still reachable by name (Green List, Schedule IV).
+
+In four Green List rows a single space separates the substance name from the
+chemical name, so the two fall into one field. The pieces are not split
+further: telling a long name from two fused fields is not reliable from
+position alone, and attempting the split truncated names instead
+(`JWH-018, AM-678` became `JWH-018,`). A fused name is harmless for lookup,
+a truncated one loses information. `bilinen_sinirliliklar()` reports the
+counts.
+
+`dogrula()` checks the parsers against the editions they were validated on
+and returns the discrepancies. When a newer edition is placed in `data/incb/`
+the counts will differ; that is a prompt to review rather than a failure.
+
+### What absence means
+
+A substance not found in these lists is not thereby uncontrolled. National
+law may be wider than the conventions — in Türkiye the relevant TUBİM and
+ministerial decisions — and a new substance circulates before it is
+scheduled. The finding is reported as "not in these lists, in these
+editions", with the editions named.
 
 ## Scope
 
@@ -192,3 +289,4 @@ manuscript was corrected accordingly.
 | `ranking_validation_fixed.csv` | class assignment, corrected implementation |
 | `metabolite_audit.json` | per-record metabolite identifier audit |
 | `bench.json` | the 36-compound benchmark with PubChem records |
+| `test_incb_listeleri.py` | offline checks on the four INCB list parsers |
