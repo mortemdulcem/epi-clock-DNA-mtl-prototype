@@ -268,6 +268,47 @@ ministerial decisions — and a new substance circulates before it is
 scheduled. The finding is reported as "not in these lists, in these
 editions", with the editions named.
 
+## Forensic statement
+
+`modules/adli_uyari.py` turns the assessment output into the paragraph that
+goes into a report. Every sentence is gated on one condition and is not
+written at all when that condition fails, so the statement cannot be stronger
+than the finding behind it. `metin()` renders it as plain text with the sample
+code, query date, evidence level, statement, recommended steps and caveats.
+
+Three distinctions are held in the wording:
+
+- The module identifies nothing. It evaluates the structure it was given, so
+  the statement reads "the structure submitted is consistent with the record
+  for X", not "X was detected". That the sample *is* that structure is
+  established analytically — mass spectrometry, NMR, comparison against a
+  reference standard — not here.
+- Absence from a list is not novelty. The no-match branch never writes "new
+  substance"; it writes "not recorded in the editions consulted" and names
+  them.
+- Whether salts and stereoisomers fall within the scope of control is a legal
+  determination. The connectivity branch states the finding and says in terms
+  that the determination has not been made.
+
+The control branches are mutually exclusive and ordered strongest evidence
+first — exact CAS match, same connectivity, regulatory statement only, no
+match — and the branch that fires sets the evidence level. An identity
+mismatch between the reported name and the submitted structure short-circuits
+everything: no class and no control statement is written, because every later
+sentence rests on the structure.
+
+Recommended steps are only ever generated from a specific gap in the data —
+unassigned stereocentres, a connectivity-only match, no CAS number — rather
+than as a standing list of methods.
+
+`test_adli_uyari.py` runs offline against hand-built assessment dictionaries
+and asserts what is *not* said: 18 checks across six branches, including that
+a mismatch suppresses the class and control statements, that the no-match
+branch avoids "new substance" and names the editions, that a connectivity
+match is not promoted to a plain control finding, that several matching
+classes are not collapsed to one, and that a repeated sentence is not emitted
+twice.
+
 ## Scope
 
 This validates structural classification: given a structure, which class it
@@ -290,3 +331,4 @@ manuscript was corrected accordingly.
 | `metabolite_audit.json` | per-record metabolite identifier audit |
 | `bench.json` | the 36-compound benchmark with PubChem records |
 | `test_incb_listeleri.py` | offline checks on the four INCB list parsers |
+| `test_adli_uyari.py` | offline branch checks on the forensic statement |
