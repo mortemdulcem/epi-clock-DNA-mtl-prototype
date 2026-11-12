@@ -17,7 +17,7 @@ epi-clock = "epi_clock.cli:main"
 
 [tool.pytest.ini_options]
 addopts = "-q"
-testpaths = ["tests"]
+testpaths = ["tests", "validation"]
 pythonpath = ["src"]
 
 [tool.setuptools]

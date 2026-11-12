@@ -89,15 +89,15 @@ class MetaboliteResult:
 KNOWN_SUBSTANCE_SMILES = {
     # nrcdnl94
     # Opioids
-    'heroin': ('CC(=O)Oc1ccc2CC3C(C=Cc12)C(OC(C)=O)C4N(C)CCC34', 5462328, 'Diacetylmorphine'),
+    'heroin': ('CC(=O)OC1C=CC2C3CC4=C5C2(C1OC5=C(C=C4)OC(=O)C)CCN3C', 5462328, 'Diacetylmorphine'),
     'morphine': ('CN1CCC23C4C1CC5=C2C(=C(C=C5)O)OC3C(C=C4)O', 5288826, 'Morphine'),
-    'codeine': ('CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(C=C4)O', 2833, 'Codeine'),
-    'fentanyl': ('CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=CC=C3', 3345, 'Fentanyl'),
+    'codeine': ('CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(C=C4)O', 5284371, 'Codeine'),
+    'fentanyl': ('CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=CC=C3', 3345, 'Fentanyl (class representative: 4-anilidopiperidine opioids)'),
     'oxycodone': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284603, 'Oxycodone'),
     'methadone': ('CCC(=O)C(CC(C)N(C)C)(C1=CC=CC=C1)C2=CC=CC=C2', 4095, 'Methadone'),
-    'hydrocodone': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284569, 'Hydrocodone'),
+    'hydrocodone': ('CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(=O)CC4', 5284569, 'Hydrocodone'),
     'tramadol': ('CN(C)CC1CCCCC1(C2=CC(=CC=C2)OC)O', 33741, 'Tramadol'),
-    'buprenorphine': ('CC(C)(C)C(=O)OC1C2CCC3(C4C1(CCN2CC5CC5)C=CC6=C3C(=C(C=C6)O)O4)OC', 644073, 'Buprenorphine'),
+    'buprenorphine': ('CC(C)(C)C(C)(C1CC23CCC1(C4C25CCN(C3CC6=C5C(=C(C=C6)O)O4)CC7CC7)OC)O', 644073, 'Buprenorphine'),
     
     # Stimulants
     'cocaine': ('CN1C2CCC1C(C(C2)OC(=O)C3=CC=CC=C3)C(=O)OC', 446220, 'Cocaine'),
@@ -110,54 +110,58 @@ KNOWN_SUBSTANCE_SMILES = {
     'alcohol': ('CCO', 702, 'Ethanol'),
     'ethanol': ('CCO', 702, 'Ethanol'),
     'ghb': ('OCCCC(=O)O', 10413, 'Gamma-Hydroxybutyric acid'),
-    'diazepam': ('CN1C(=O)CN=C(C2=C1C=CC(=C2)Cl)C3=CC=CC=C3', 3016, 'Diazepam'),
+    'diazepam': ('CN1C(=O)CN=C(C2=C1C=CC(=C2)Cl)C3=CC=CC=C3', 3016, 'Diazepam (scaffold representative: 1,4-benzodiazepine core)'),
     'alprazolam': ('CC1=NN=C2N1C3=C(C=C(C=C3)Cl)C(=NC2)C4=CC=CC=C4', 2118, 'Alprazolam'),
     'clonazepam': ('C1C(=O)NC2=C(C=C(C=C2)[N+](=O)[O-])C(=N1)C3=CC=CC=C3Cl', 2802, 'Clonazepam'),
-    'lorazepam': ('C1=CC=C(C=C1)C2=NC(C(=O)NC3=C2C=C(C=C3)Cl)O)Cl', 3958, 'Lorazepam'),
+    'lorazepam': ('C1=CC=C(C(=C1)C2=NC(C(=O)NC3=C2C=C(C=C3)Cl)O)Cl', 3958, 'Lorazepam'),
     'phenobarbital': ('CCC1(C(=O)NC(=O)NC1=O)C2=CC=CC=C2', 4763, 'Phenobarbital'),
     
     # Cannabinoids
     'thc': ('CCCCCC1=CC(=C2C3C=C(CCC3C(OC2=C1)(C)C)C)O', 16078, 'Delta-9-THC'),
-    'cannabis': ('CCCCCC1=CC(=C2C3C=C(CCC3C(OC2=C1)(C)C)C)O', 16078, 'Delta-9-THC'),
+    'cannabis': ('CCCCCC1=CC(=C2C3C=C(CCC3C(OC2=C1)(C)C)C)O', 16078, 'Delta-9-THC (exposure marker for cannabis; see Section 5.6)'),
     'cbd': ('CCCCCC1=CC(=C(C(=C1)O)C2C=C(CCC2C(=C)C)C)O', 644019, 'Cannabidiol'),
-    'synthetic_cannabinoid': ('CCCCCF.Cc1cc(C)c2c(c1)c1ccccc1n2CC(=O)N', 44148157, 'JWH-018'),
+    'synthetic_cannabinoid': ('CCCCCN1C=C(C2=CC=CC=C21)C(=O)C3=CC=CC4=CC=CC=C43', 10382701, 'JWH-018 (class representative: synthetic cannabinoid)'),
     
     # Hallucinogens
     'lsd': ('CCN(CC)C(=O)C1CN(C2CC3=CNC4=CC=CC(=C34)C2=C1)C', 5761, 'LSD'),
-    'psilocybin': ('CN(C)CCC1=CNC2=C1C=C(C=C2)OP(=O)(O)O', 10624, 'Psilocybin'),
-    'psilocin': ('CN(C)CCC1=CNC2=C1C=C(C=C2)O', 4980, 'Psilocin'),
-    'dmt': ('CN(C)CCC1=CNC2=CC=CC=C21', 6089, 'DMT'),
+    'psilocybin': ('CN(C)CCC1=CNC2=C1C(=CC=C2)OP(=O)(O)O', 10624, 'Psilocybin'),
+    'psilocin': ('CN(C)CCC1=CNC2=C1C(=CC=C2)O', 4980, 'Psilocin'),
+    'dmt': ('CN(C)CCC1=CNC2=CC=CC=C21', 6089, 'DMT (class representative: tryptamines)'),
     'mescaline': ('COC1=CC(=CC(=C1OC)OC)CCN', 4076, 'Mescaline'),
     'ketamine': ('CNC1(CCCCC1=O)C2=CC=CC=C2Cl', 3821, 'Ketamine'),
-    'pcp': ('C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3', 6468, 'PCP'),
+    'pcp': ('C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3', 6468, 'Phencyclidine (class representative: arylcyclohexylamines)'),
     
     # Tobacco/Nicotine
-    'tobacco': ('CN1CCCC1C2=CN=CC=C2', 89594, 'Nicotine'),
+    'tobacco': ('CN1CCCC1C2=CN=CC=C2', 89594, 'Nicotine (exposure marker for tobacco; see Section 5.6)'),
     'nicotine': ('CN1CCCC1C2=CN=CC=C2', 89594, 'Nicotine'),
     
     # Inhalants
     'toluene': ('CC1=CC=CC=C1', 1140, 'Toluene'),
     'butane': ('CCCC', 7843, 'Butane'),
-    'nitrous_oxide': ('N=N=O', 948, 'Nitrous oxide'),
+    'nitrous_oxide': ('[N-]=[N+]=O', 948, 'Nitrous oxide'),
     
     # Designer Drugs / NPS
-    'bath_salts': ('CCCC(C(=O)C1=CC=C(C=C1)OC)NC', 11148955, 'Mephedrone'),
-    'mephedrone': ('CCCC(C(=O)C1=CC=C(C=C1)OC)NC', 11148955, 'Mephedrone'),
-    'flakka': ('CCCC(C(=O)C1=CC=C(C=C1)F)NC2CCCCC2', 71741891, 'Alpha-PVP'),
-    'spice': ('CCCCCF.Cc1cc(C)c2c(c1)c1ccccc1n2CC(=O)N', 44148157, 'JWH-018'),
+    'bath_salts': ('CC1=CC=C(C=C1)C(=O)C(C)NC', 45266826, 'Mephedrone (class representative: substituted cathinone)'),
+    'mephedrone': ('CC1=CC=C(C=C1)C(=O)C(C)NC', 45266826, 'Mephedrone (4-methylmethcathinone)'),
+    'nitazene': ('CCN(CC)CCN1C2=C(C=C(C=C2)[N+](=O)[O-])N=C1CC3=CC=C(C=C3)OCC', 13493, 'Etonitazene (class representative: 2-benzylbenzimidazole opioid)'),
+    'nbome': ('COC1=CC=CC=C1CNCCC2=CC(=C(C=C2OC)I)OC', 10251906, '25I-NBOMe (class representative: NBOMe series)'),
+    'phenethylamine_2c': ('COC1=CC(=C(C=C1CCN)OC)Br', 98527, '2C-B (class representative: 2,5-dimethoxyphenethylamine)'),
+    'phenethylamine_dox': ('CC1=CC(=C(C=C1OC)CC(C)N)OC', 85875, 'DOM/STP (class representative: 2,5-dimethoxyamphetamine)'),
+    'flakka': ('CCCC(C(=O)C1=CC=CC=C1)N2CCCC2', 11148955, 'Alpha-PVP'),
+    'spice': ('CCCCCN1C=C(C2=CC=CC=C21)C(=O)C3=CC=CC4=CC=CC=C43', 10382701, 'JWH-018 (class representative: synthetic cannabinoid)'),
     
     # Anabolic Steroids
     'testosterone': ('CC12CCC3C(C1CCC2O)CCC4=CC(=O)CCC34C', 6013, 'Testosterone'),
     'nandrolone': ('CC12CCC3C(C1CCC2O)CCC4=CC(=O)CCC34', 9904, 'Nandrolone'),
-    'stanozolol': ('CC12C(CC3C1(CCC4C3CCC5=CC(=O)CCC45C)C)N=C(N2)C', 25249, 'Stanozolol'),
+    'stanozolol': ('CC12CCC3C(C1CCC2(C)O)CCC4C3(CC5=C(C4)NN=C5)C', 25249, 'Stanozolol'),
     
     # Prescription Drugs (commonly abused)
     'oxycontin': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284603, 'Oxycodone'),
-    'adderall': ('CC(CC1=CC=CC=C1)N', 3007, 'Amphetamine'),
+    'adderall': ('CC(CC1=CC=CC=C1)N', 3007, 'Amphetamine (in Adderall, a fixed mixture of racemic amphetamine and dextroamphetamine salts; the salt composition is not represented)'),
     'xanax': ('CC1=NN=C2N1C3=C(C=C(C=C3)Cl)C(=NC2)C4=CC=CC=C4', 2118, 'Alprazolam'),
     'valium': ('CN1C(=O)CN=C(C2=C1C=CC(=C2)Cl)C3=CC=CC=C3', 3016, 'Diazepam'),
-    'vicodin': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284569, 'Hydrocodone'),
-    'percocet': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284603, 'Oxycodone'),
+    'vicodin': ('CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(=O)CC4', 5284569, 'Hydrocodone (in Vicodin, with paracetamol)'),
+    'percocet': ('CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O', 5284603, 'Oxycodone (in Percocet, a fixed combination with paracetamol; the paracetamol component is not represented)'),
     
     # Caffeine
     'caffeine': ('CN1C=NC2=C1C(=O)N(C(=O)N2C)C', 2519, 'Caffeine'),
@@ -170,47 +174,47 @@ KNOWN_SUBSTANCE_SMILES = {
 METABOLITE_PATHWAYS = {
     # nrcdnl94
     'heroin': [
-        {'name': '6-Monoacetylmorphine', 'reaction': 'hydrolysis', 'enzyme': 'Esterases', 'cid': 5462501},
+        {'name': '6-Monoacetylmorphine', 'reaction': 'hydrolysis', 'enzyme': 'Esterases', 'cid': 5462507},
         {'name': 'Morphine', 'reaction': 'hydrolysis', 'enzyme': 'Esterases', 'cid': 5288826},
-        {'name': 'Morphine-3-glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT2B7', 'cid': 5487896},
+        {'name': 'Morphine-3-glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT2B7', 'cid': 5484731},
         {'name': 'Morphine-6-glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT2B7', 'cid': 5360621},
     ],
     'cocaine': [
-        {'name': 'Benzoylecgonine', 'reaction': 'hydrolysis', 'enzyme': 'Carboxylesterases', 'cid': 2349},
-        {'name': 'Ecgonine methyl ester', 'reaction': 'hydrolysis', 'enzyme': 'Carboxylesterases', 'cid': 247919},
-        {'name': 'Norcocaine', 'reaction': 'N-demethylation', 'enzyme': 'CYP3A4', 'cid': 65056},
+        {'name': 'Benzoylecgonine', 'reaction': 'hydrolysis', 'enzyme': 'Carboxylesterases', 'cid': 448223},
+        {'name': 'Ecgonine methyl ester', 'reaction': 'hydrolysis', 'enzyme': 'Carboxylesterases', 'cid': 104904},
+        {'name': 'Norcocaine', 'reaction': 'N-demethylation', 'enzyme': 'CYP3A4', 'cid': 644007},
     ],
     'methamphetamine': [
         {'name': 'Amphetamine', 'reaction': 'N-demethylation', 'enzyme': 'CYP2D6', 'cid': 3007},
-        {'name': '4-Hydroxymethamphetamine', 'reaction': 'hydroxylation', 'enzyme': 'CYP2D6', 'cid': 36604},
-        {'name': 'Norephedrine', 'reaction': 'beta-hydroxylation', 'enzyme': 'Dopamine beta-hydroxylase', 'cid': 26934},
+        {'name': '4-Hydroxymethamphetamine', 'reaction': 'hydroxylation', 'enzyme': 'CYP2D6', 'cid': 4655},
+        {'name': 'Norephedrine', 'reaction': 'beta-hydroxylation', 'enzyme': 'Dopamine beta-hydroxylase', 'cid': 10297},
     ],
     'thc': [
         {'name': '11-Hydroxy-THC', 'reaction': 'hydroxylation', 'enzyme': 'CYP2C9/CYP3A4', 'cid': 37482},
         {'name': '11-nor-9-carboxy-THC', 'reaction': 'oxidation', 'enzyme': 'ADH/ALDH', 'cid': 107885},
-        {'name': 'THC-glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT1A9', 'cid': None},
+        {'name': 'THC-glucuronide (isomer unspecified; no single PubChem record)', 'reaction': 'conjugation', 'enzyme': 'UGT1A9', 'cid': None},
     ],
     'fentanyl': [
-        {'name': 'Norfentanyl', 'reaction': 'N-dealkylation', 'enzyme': 'CYP3A4', 'cid': 62276},
-        {'name': 'Hydroxyfentanyl', 'reaction': 'hydroxylation', 'enzyme': 'CYP3A4', 'cid': None},
-        {'name': 'Despropionylfentanyl', 'reaction': 'amide hydrolysis', 'enzyme': 'Amidases', 'cid': None},
+        {'name': 'Norfentanyl', 'reaction': 'N-dealkylation', 'enzyme': 'CYP3A4', 'cid': 259381},
+        {'name': 'Hydroxyfentanyl (isomer unspecified; no single PubChem record)', 'reaction': 'hydroxylation', 'enzyme': 'CYP3A4', 'cid': None},
+        {'name': 'Despropionylfentanyl', 'reaction': 'amide hydrolysis', 'enzyme': 'Amidases', 'cid': 88890},
     ],
     'alcohol': [
         {'name': 'Acetaldehyde', 'reaction': 'oxidation', 'enzyme': 'ADH', 'cid': 177},
         {'name': 'Acetic acid', 'reaction': 'oxidation', 'enzyme': 'ALDH', 'cid': 176},
-        {'name': 'Ethyl glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT', 'cid': 441403},
-        {'name': 'Ethyl sulfate', 'reaction': 'conjugation', 'enzyme': 'SULT', 'cid': 6992086},
+        {'name': 'Ethyl glucuronide', 'reaction': 'conjugation', 'enzyme': 'UGT', 'cid': 18392195},
+        {'name': 'Ethyl sulfate', 'reaction': 'conjugation', 'enzyme': 'SULT', 'cid': 6004},
     ],
     'nicotine': [
         {'name': 'Cotinine', 'reaction': 'oxidation', 'enzyme': 'CYP2A6', 'cid': 854019},
-        {'name': 'Trans-3-hydroxycotinine', 'reaction': 'hydroxylation', 'enzyme': 'CYP2A6', 'cid': 5311381},
-        {'name': 'Nicotine-N-oxide', 'reaction': 'N-oxidation', 'enzyme': 'FMO3', 'cid': 72307},
-        {'name': 'Nornicotine', 'reaction': 'N-demethylation', 'enzyme': 'CYP2B6', 'cid': 412},
+        {'name': 'Trans-3-hydroxycotinine', 'reaction': 'hydroxylation', 'enzyme': 'CYP2A6', 'cid': 107963},
+        {'name': 'Nicotine-N-oxide', 'reaction': 'N-oxidation', 'enzyme': 'FMO3', 'cid': 211457},
+        {'name': 'Nornicotine', 'reaction': 'N-demethylation', 'enzyme': 'CYP2B6', 'cid': 91462},
     ],
     'mdma': [
         {'name': 'MDA', 'reaction': 'N-demethylation', 'enzyme': 'CYP2D6', 'cid': 1614},
-        {'name': 'HMMA', 'reaction': 'O-demethylation', 'enzyme': 'CYP2D6', 'cid': 126851},
-        {'name': 'HMA', 'reaction': 'O-demethylation', 'enzyme': 'CYP2D6', 'cid': 160552},
+        {'name': 'HMMA', 'reaction': 'O-demethylation', 'enzyme': 'CYP2D6', 'cid': 3081137},
+        {'name': 'HMA', 'reaction': 'O-demethylation', 'enzyme': 'CYP2D6', 'cid': 197139},
     ],
     'diazepam': [
         {'name': 'Nordiazepam', 'reaction': 'N-demethylation', 'enzyme': 'CYP3A4/CYP2C19', 'cid': 2997},

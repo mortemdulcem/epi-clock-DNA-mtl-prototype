@@ -18,6 +18,11 @@ Data Sources:
 - PGC-SUD GWAS Meta-analyses
 - EWAS Catalog Methylation Studies
 - PharmGKB Pharmacogenomics
+Not: Aşağıdaki kaynaklar, bu dosyadaki tabloların derlenmesinde
+başvurulan referanslardır. Modül bu kaynaklara programatik olarak
+bağlanmaz ve onlardan veri çekmez; tablolar elle derlenmiştir ve
+kaynakların güncel sürümleriyle otomatik olarak eşitlenmez.
+
 
 Author: Dr. Nurcan Denli Bayır
 Platform: EpiClock Prototype

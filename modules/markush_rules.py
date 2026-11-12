@@ -54,7 +54,7 @@ class StructureClass(Enum):
     PHENETHYLAMINE_DOX = "Fenetilamin DOx Serisi"
     PHENETHYLAMINE_NBOME = "Fenetilamin NBOMe Serisi"
     TRYPTAMINE = "Triptamin"
-    BENZODIAZEPINE_DESIGNER = "Tasarımcı Benzodiazepin"
+    BENZODIAZEPINE_DESIGNER = "1,4-Benzodiazepin Çekirdeği"
     DISSOCIATIVE_ACH = "Disosiyatif (Arilsiklohekzilamin)"
     SYNTHETIC_CANNABINOID = "Sentetik Kannabinoid"
     SYNTHETIC_CATHINONE = "Sentetik Katinon"
@@ -400,7 +400,7 @@ TRYPTAMINE_SUBSTITUENTS = {
 
 MARKUSH_RULES["BENZODIAZEPINE_DESIGNER"] = MarkushRule(
     rule_id="BENZODIAZEPINE_DESIGNER",
-    rule_name="Tasarımcı Benzodiazepin",
+    rule_name="1,4-Benzodiazepin Çekirdeği",
     structure_class=StructureClass.BENZODIAZEPINE_DESIGNER,
     core_scaffold="1,4-Benzodiazepin halkası",
     core_smarts="c1ccc2c(c1)C=NC(=O)CN2",  # 1,4-benzodiazepine

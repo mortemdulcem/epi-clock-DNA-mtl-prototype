@@ -1,0 +1,4 @@
+{"numune_kodu":"TEST-002","referans_madde":"JWH-018","referans_smiles":"CN1CCC23C4Oc5c(O)ccc(CC1C2C=CC4O)c35",
+ "kimlik_dogrulandi":true,
+ "bulgular":[{"kategori":"rasemizasyon","gozlem":"Enantiyomer oranı farkı.","yontem":"Kiral kromatografi","veri_referansi":"HAM-003"}],
+ "kaynaklar":["Kaynak A"]}

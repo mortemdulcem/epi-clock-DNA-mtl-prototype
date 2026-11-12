@@ -1,0 +1,4 @@
+{"numune_kodu":"TEST-001","referans_madde":"Test yapısı","referans_smiles":"CCO","kimlik_dogrulandi":false,
+ "bulgular":[{"kategori":"rasemizasyon","gozlem":"Enantiyomer oranında fark ileri sürüldü.","yontem":"Kiral kromatografi","veri_referansi":"HAM-001"},
+             {"kategori":"analitik_artefakt","gozlem":"Ek sinyal gözlendi.","yontem":"Kütle spektrometrisi","veri_referansi":"HAM-002"}],
+ "kaynaklar":[]}

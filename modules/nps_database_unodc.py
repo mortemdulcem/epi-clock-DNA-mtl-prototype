@@ -1,4 +1,7 @@
 """
+Not: Modülün adı UNODC terminolojisini izler; UNODC veri portalına
+bağlanmaz. İçerdiği kayıtlar elle derlenmiş yerel bir tablodur.
+
 NPS Database - UNODC/EMCDDA Standardized Novel Psychoactive Substances
 EpiClock v4.0
 

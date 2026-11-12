@@ -1,0 +1,53 @@
+Substance,Stored_name,Stored_CID,Stored_formula,PubChem_title_of_stored_CID,PubChem_formula,Audit_status,Defect,Recommended_action,Authoritative_CID,Authoritative_formula,Authoritative_SMILES,Authoritative_InChIKey
+heroin,Diacetylmorphine,5462328,unparseable,Heroin,C21H23NO5,PARSE_FAIL,"SMILES sozdizimi/iskelet hatali (morfinan halka kaynasmasi yanlis, 4,5-epoksi koprusu eksik, stereokimya yok)",SMILES degistir,5462328.0,C21H23NO5,CC(=O)O[C@H]1C=C[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OC(=O)C)CCN3C,GVGLGOZIDCSQPN-PVHGPHFFSA-N
+lorazepam,Lorazepam,3958,unparseable,Lorazepam,C15H10Cl2N2O2,PARSE_FAIL,"SMILES sozdizimi hatali: dallanma noktasi kaybolmus, kapanmayan parantez",SMILES degistir,3958.0,C15H10Cl2N2O2,C1=CC=C(C(=C1)C2=NC(C(=O)NC3=C2C=C(C=C3)Cl)O)Cl,DIWRORZWFLOCLC-UHFFFAOYSA-N
+nitrous_oxide,Nitrous oxide,948,unparseable,Nitrous Oxide,N2O,PARSE_FAIL,Azot degerligi ihlali; yuk ayrilmis form gerekli,SMILES degistir,948.0,N2O,[N-]=[N+]=O,GQPLMRYTRLFLPF-UHFFFAOYSA-N
+bath_salts,Mephedrone,11148955,C13H19NO2,Alpha-Pyrrolidinopentiophenone,C15H21NO,MISMATCH,"Tek bir bilesik degil, katinon sinifi icin sokak adi; ayrica alfa-PVP kaydina baglanmis",Veri modeli: sinif kaydi,,,,
+buprenorphine,Buprenorphine,644073,C27H35NO5,Buprenorphine,C29H41NO4,MISMATCH,"Molekul formulu uyusmuyor (kayitli C27H35NO5, dogru C29H41NO4)",SMILES degistir,644073.0,C29H41NO4,C[C@]([C@H]1C[C@@]23CC[C@@]1([C@H]4[C@@]25CCN([C@@H]3CC6=C5C(=C(C=C6)O)O4)CC7CC7)OC)(C(C)(C)C)O,RMRJXGBAOAMLHD-IHFGGWKQSA-N
+codeine,Codeine,2833,C18H21NO3,"N-(5,6,7,9-Tetrahydro-1,2,3,10-tetramethoxy-9-oxobenzo(a)heptalen-7-yl)acetamide",C22H25NO6,MISMATCH,CID yanlis: 2833 kolsisin kaydina isaret ediyor. SMILES dogru,CID degistir,5284371.0,C18H21NO3,CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O,OROGSEYTTFOCAN-DNJOTXNNSA-N
+flakka,Alpha-PVP,71741891,C17H24FNO,"2-Cyclohexyl-2-(2-(P-tolyl)-2,4,5,6-tetrahydrocyclopenta[C]pyrazol-3-YL)ethanol",C21H28N2O,MISMATCH,Sokak adi; bagli CID tamamen ilgisiz bir pirazol bilesigi,Veri modeli: sinif kaydi,,,,
+hydrocodone,Hydrocodone,5284569,C18H21NO4,Hydrocodone,C18H21NO3,MISMATCH,SMILES aslinda OKSIKODON molekulu (InChIKey birebir ayni). Adli acidan iki ayri kontrollu madde,SMILES degistir,5284569.0,C18H21NO3,CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)CC4,LLPOLZWFYMWNKH-CMKMFDCUSA-N
+mephedrone,Mephedrone,11148955,C13H19NO2,Alpha-Pyrrolidinopentiophenone,C15H21NO,MISMATCH,"CID alfa-PVP kaydina isaret ediyor; SMILES de mefedron degil (dogru C11H15NO, CID 45266826)",CID+SMILES degistir,45266826.0,C11H15NO,CC1=CC=C(C=C1)C(=O)C(C)NC,YELGFTGWJGBAQU-UHFFFAOYSA-N
+psilocin,Psilocin,4980,C12H16N2O,Psilocin,C12H16N2O,MISMATCH,"CID dogru, SMILES baglanma duzeni yanlis (ikame konumu)",SMILES degistir,4980.0,C12H16N2O,CN(C)CCC1=CNC2=C1C(=CC=C2)O,SPCIYGNTAMCTRO-UHFFFAOYSA-N
+psilocybin,Psilocybin,10624,C12H17N2O4P,Psilocybin,C12H17N2O4P,MISMATCH,"CID dogru, SMILES baglanma duzeni yanlis (ikame konumu)",SMILES degistir,10624.0,C12H17N2O4P,CN(C)CCC1=CNC2=C1C(=CC=C2)OP(=O)(O)O,QVDSEJDULKLHCG-UHFFFAOYSA-N
+spice,JWH-018,44148157,C21H27FN2O,"4,4'-(Methylenebis((3,5-dimethyl-4,1-phenylene)imino))bis(1-amino-9,10-dihydro-9,10-dioxoanthracene-2-sulphonic acid)",C45H36N4O10S2,MISMATCH,Sokak adi; ayni boyar madde kaydina baglanmis,Veri modeli: sinif kaydi,,,,
+stanozolol,Stanozolol,25249,C22H32N2O,Stanozolol,C21H32N2O,MISMATCH,"Molekul formulu uyusmuyor (kayitli C22H32N2O, dogru C21H32N2O)",SMILES degistir,25249.0,C21H32N2O,C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C)O)CC[C@@H]4[C@@]3(CC5=C(C4)NN=C5)C,LKAJKIOFIWVMDJ-IYRCEVNGSA-N
+synthetic_cannabinoid,JWH-018,44148157,C21H27FN2O,"4,4'-(Methylenebis((3,5-dimethyl-4,1-phenylene)imino))bis(1-amino-9,10-dihydro-9,10-dioxoanthracene-2-sulphonic acid)",C45H36N4O10S2,MISMATCH,Sinif adi; bagli CID bir antrakinon sulfonik asit boyasi,Veri modeli: sinif kaydi,,,,
+vicodin,Hydrocodone,5284569,C18H21NO4,Hydrocodone,C18H21NO3,MISMATCH,hydrocodone ile ayni hatayi tasiyor; ayrica ticari ad (hidrokodon+parasetamol kombinasyonu),Veri modeli: kombinasyon urunu,,,,
+adderall,Amphetamine,3007,C9H13N,Amphetamine,C9H13N,MATCH,"Ticari ad; amfetamin tuzlari karisimi (rasemik+dekstro), tek varlik degil",Veri modeli: karisim,,,,
+alcohol,Ethanol,702,C2H6O,Ethanol,C2H6O,MATCH,,,,,,
+alprazolam,Alprazolam,2118,C17H13ClN4,Alprazolam,C17H13ClN4,MATCH,,,,,,
+amphetamine,Amphetamine,3007,C9H13N,Amphetamine,C9H13N,MATCH,,,,,,
+butane,Butane,7843,C4H10,Butane,C4H10,MATCH,,,,,,
+caffeine,Caffeine,2519,C8H10N4O2,Caffeine,C8H10N4O2,MATCH,,,,,,
+cannabis,Delta-9-THC,16078,C21H30O2,Tetrahydrocannabinol,C21H30O2,MATCH,"Bitki urunu, THC kaydina baglanmis; vekil olarak kullanilmasi belgelenmeli",Veri modeli: belgelenmeli,,,,
+cbd,Cannabidiol,644019,C21H30O2,Cannabidiol,C21H30O2,MATCH,,,,,,
+clonazepam,Clonazepam,2802,C15H10ClN3O3,Clonazepam,C15H10ClN3O3,MATCH,,,,,,
+cocaine,Cocaine,446220,C17H21NO4,Cocaine,C17H21NO4,MATCH,,,,,,
+diazepam,Diazepam,3016,C16H13ClN2O,Diazepam,C16H13ClN2O,MATCH,,,,,,
+dmt,DMT,6089,C12H16N2,"N,N-Dimethyltryptamine",C12H16N2,MATCH,,,,,,
+ethanol,Ethanol,702,C2H6O,Ethanol,C2H6O,MATCH,,,,,,
+fentanyl,Fentanyl,3345,C22H28N2O,Fentanyl,C22H28N2O,MATCH,,,,,,
+ghb,Gamma-Hydroxybutyric acid,10413,C4H8O3,4-Hydroxybutyric Acid,C4H8O3,MATCH,,,,,,
+ketamine,Ketamine,3821,C13H16ClNO,Ketamine,C13H16ClNO,MATCH,,,,,,
+lsd,LSD,5761,C20H25N3O,(+)-Lysergic acid diethylamide,C20H25N3O,MATCH,,,,,,
+mdma,MDMA,1615,C11H15NO2,"3,4-Methylenedioxymethamphetamine",C11H15NO2,MATCH,,,,,,
+mescaline,Mescaline,4076,C11H17NO3,Mescaline,C11H17NO3,MATCH,,,,,,
+methadone,Methadone,4095,C21H27NO,Methadone,C21H27NO,MATCH,,,,,,
+methamphetamine,Methamphetamine,1206,C10H15N,DL-methamphetamine,C10H15N,MATCH,,,,,,
+methylphenidate,Methylphenidate,4158,C14H19NO2,Methylphenidate,C14H19NO2,MATCH,,,,,,
+morphine,Morphine,5288826,C17H19NO3,Morphine,C17H19NO3,MATCH,,,5288826.0,C17H19NO3,CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O,BQJCRHHNABKAKU-KBQPJGBKSA-N
+nandrolone,Nandrolone,9904,C18H26O2,Nandrolone,C18H26O2,MATCH,,,,,,
+nicotine,Nicotine,89594,C10H14N2,Nicotine,C10H14N2,MATCH,,,,,,
+oxycodone,Oxycodone,5284603,C18H21NO4,Oxycodone,C18H21NO4,MATCH,,,5284603.0,C18H21NO4,CN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)OC)O4)O,BRUQQQPBMZOVGD-XFKAJCMBSA-N
+oxycontin,Oxycodone,5284603,C18H21NO4,Oxycodone,C18H21NO4,MATCH,"Ticari ad, oksikodonun uzatilmis salimli formu; ayri kimyasal varlik degil",Veri modeli: es ad,,,,
+pcp,PCP,6468,C17H25N,Phencyclidine,C17H25N,MATCH,,,,,,
+percocet,Oxycodone,5284603,C18H21NO4,Oxycodone,C18H21NO4,MATCH,"Ticari ad; oksikodon+parasetamol kombinasyonu, tek CID ile temsil edilemez",Veri modeli: kombinasyon urunu,,,,
+phenobarbital,Phenobarbital,4763,C12H12N2O3,Phenobarbital,C12H12N2O3,MATCH,,,,,,
+testosterone,Testosterone,6013,C19H28O2,Testosterone,C19H28O2,MATCH,,,,,,
+thc,Delta-9-THC,16078,C21H30O2,Tetrahydrocannabinol,C21H30O2,MATCH,,,,,,
+tobacco,Nicotine,89594,C10H14N2,Nicotine,C10H14N2,MATCH,"Bitki urunu, nikotin kaydina baglanmis; vekil olarak kullanilmasi belgelenmeli",Veri modeli: belgelenmeli,,,,
+toluene,Toluene,1140,C7H8,Toluene,C7H8,MATCH,,,,,,
+tramadol,Tramadol,33741,C16H25NO2,Tramadol,C16H25NO2,MATCH,,,,,,
+valium,Diazepam,3016,C16H13ClN2O,Diazepam,C16H13ClN2O,MATCH,Ticari ad = diazepam,Veri modeli: es ad,,,,
+xanax,Alprazolam,2118,C17H13ClN4,Alprazolam,C17H13ClN4,MATCH,Ticari ad = alprazolam,Veri modeli: es ad,,,,
