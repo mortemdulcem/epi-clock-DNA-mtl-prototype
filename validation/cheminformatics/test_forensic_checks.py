@@ -80,5 +80,14 @@ try:
 except fc.UnparseableStructure:
     check('unparseable structure raises', 'UnparseableStructure', 'UnparseableStructure')
 
-print('\n%s' % ('all checks passed' if not failures else 'FAILURES:\n  ' + '\n  '.join(failures)))
-sys.exit(0 if not failures else 1)
+def test_hepsi_gecti():
+    """Denetimler modul govdesinde, ice aktarma sirasinda kosar; bu islev
+    yalnizca sonucu dogrular."""
+    assert not failures, "basarisiz denetimler:\n  " + "\n  ".join(failures)
+
+
+if __name__ == "__main__":
+    print("\n" + ("all checks passed" if not failures
+                  else "FAILURES:\n  " + "\n  ".join(failures)))
+    sys.exit(0 if not failures else 1)
+

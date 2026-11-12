@@ -6,6 +6,10 @@ dependencies:
   - python=3.10
   - numpy
   - pandas
+  # Kemoinformatik dogrulama paketleri icin: rdkit yapi islemleri,
+  # poppler ise INCB liste PDF'lerini okuyan pdftotext'i saglar.
+  - rdkit
+  - poppler
   - scikit-learn
   - matplotlib
   - pyyaml

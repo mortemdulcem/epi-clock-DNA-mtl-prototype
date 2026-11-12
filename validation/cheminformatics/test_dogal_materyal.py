@@ -143,5 +143,10 @@ def main():
     return 0
 
 
+def test_hepsi_gecti():
+    """pytest girisi. Bu paket ag erisimi gerektirmez."""
+    assert main() == 0, "denetimler basarisiz"
+
+
 if __name__ == "__main__":
     sys.exit(main())

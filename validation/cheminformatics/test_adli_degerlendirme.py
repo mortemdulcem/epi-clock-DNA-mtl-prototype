@@ -130,5 +130,14 @@ check('a schedule statement counts as a control statement',
 check('a chemical name does not',
       bool(ks._KONTROL_DESENI.search('1H-Purine-2,6-dione, 3,7-dihydro-1,3,7-trimethyl-')), False)
 
-print('\n%s' % ('all checks passed' if not failures else 'FAILURES:\n  ' + '\n  '.join(failures)))
-sys.exit(0 if not failures else 1)
+def test_hepsi_gecti():
+    """Denetimler modul govdesinde, ice aktarma sirasinda kosar; bu islev
+    yalnizca sonucu dogrular."""
+    assert not failures, "basarisiz denetimler:\n  " + "\n  ".join(failures)
+
+
+if __name__ == "__main__":
+    print("\n" + ("all checks passed" if not failures
+                  else "FAILURES:\n  " + "\n  ".join(failures)))
+    sys.exit(0 if not failures else 1)
+
