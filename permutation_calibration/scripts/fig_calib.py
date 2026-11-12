@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.linewidth':.7})
 df=pd.read_csv('calibration_all49.csv'); cv=pd.read_csv('calib_convergence.csv')
 d2=df[df.nperm>=200].sort_values('p')
-fig=plt.figure(figsize=(7.2,10.4))
-gs=fig.add_gridspec(2,2,height_ratios=[3.4,1],hspace=.22,wspace=.32)
+fig=plt.figure(figsize=(6.53,5.60))
+gs=fig.add_gridspec(2,2,height_ratios=[3.9,1],hspace=.42,wspace=.32)
 ax=fig.add_subplot(gs[0,:])
 for i,(_,r) in enumerate(d2.iterrows()):
     n=np.array(json.load(open('res2/%s_calibN.json'%r['key']))['null_counts'])
@@ -14,7 +14,7 @@ for i,(_,r) in enumerate(d2.iterrows()):
     ax.scatter(np.median(n),i,s=9,c='#636363',zorder=2)
     ax.scatter(r['obs'],i,s=24,marker='D',c='#2171b5' if r['calib']=='Yes' else '#d94801',zorder=3,lw=0)
 ax.set_yticks(range(len(d2)))
-ax.set_yticklabels(['%s · %s · %s'%(r['key'],r['sub'],r['tissue']) for _,r in d2.iterrows()],fontsize=5.6)
+ax.set_yticklabels(['%s · %s · %s'%(r['key'],r['sub'],r['tissue']) for _,r in d2.iterrows()],fontsize=4.9)
 ax.set_xscale('symlog',linthresh=100)
 ax.set_xlabel('CpG sites at FDR < 0.05 (symlog scale)')
 ax.set_ylim(-.8,len(d2)-.2); ax.invert_yaxis()
@@ -22,8 +22,10 @@ ax.scatter([],[],s=24,marker='D',c='#2171b5',label='observed, calibrated (p ≤ 
 ax.scatter([],[],s=24,marker='D',c='#d94801',label='observed, not calibrated')
 ax.plot([],[],c='#bdbdbd',lw=3.4,label='null, 5th–95th percentile')
 ax.scatter([],[],s=9,c='#636363',label='null median')
-ax.legend(fontsize=6.3,frameon=False,ncol=4,loc='upper center',bbox_to_anchor=(.5,-.13),columnspacing=1.3,handletextpad=.5)
-ax.set_title('(a) Observed counts against the label-permutation null (200 permutations)',fontsize=8,loc='left')
+ax.legend(fontsize=6.0,frameon=False,ncol=4,loc='lower center',
+          bbox_to_anchor=(.5,1.002),columnspacing=1.2,handletextpad=.4)
+ax.set_title('(a) Observed counts against the label-permutation null (200 permutations)',
+             fontsize=7.6,loc='left',pad=14)
 ax.spines[['top','right']].set_visible(False)
 ax2=fig.add_subplot(gs[1,0]); g=cv.groupby('N')['p_sd'].mean()
 ax2.plot(g.index,g.values,'o-',c='#2171b5',ms=4,lw=1.3); ax2.axhline(.01,ls=':',c='grey',lw=.8)

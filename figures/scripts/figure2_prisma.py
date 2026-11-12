@@ -156,14 +156,14 @@ h_alt, h_ox = kutu(K1X, ALT_UST, SOL_W,
     ["56 GEO series (7,586 samples) and 2 ArrayExpress studies",
      "Tobacco/nicotine 31 · alcohol 14 · opioids 4 · cocaine 3 · "
      "methamphetamine 2 · injection drug use 2 · cannabis 1 · "
-     "ketamine 1 (Table A5)"], vurgu=True)
+     "ketamine 1"], vurgu=True)
 
 i_alt, i_ox = kutu(K3X + K3W - SAG_W, ALT_UST, SAG_W,
     "Reanalysed with one uniform pipeline (n = 47 GEO series)",
-    ["49 exposure contrasts; 5,421 samples (Tables 3 and A6)",
+    ["49 exposure contrasts; 5,375 samples (Tables 3 and B1)",
      "Not reanalysable (n = 11): in vitro 4 · sequencing or "
      "region-level 3 · no processed matrix 1 · no exposure labels 1 · "
-     "raw IDAT only 2 (Table A7)"], vurgu=True)
+     "raw IDAT only 2 (Table A2)"], vurgu=True)
 
 # ---- oklar ----
 # Dikey akislar kolon icinde; kolonlar arasi gecisler bos koridorlarda

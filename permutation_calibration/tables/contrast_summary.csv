@@ -1,50 +1,50 @@
 key,sub,n_sig,n_big,nperm,p,cls
-GSE100264,Injection drug use,190,1,50,0.1569,Injection drug use
+GSE100264,Injection drug use,190,1,200,0.0796,Injection drug use
 GSE107080,Injection drug use,116225,585,200,0.0149,Injection drug use
-GSE109042,Alcohol (prenatal),2822,1410,50,0.6275,Alcohol
+GSE109042,Alcohol (prenatal),2822,1410,200,0.6517,Alcohol
 GSE110043,Alcohol,1668,158,200,0.0149,Alcohol
 GSE112987,Alcohol (prenatal),24714,1152,200,0.0398,Alcohol
-GSE113012,Alcohol (prenatal),4025,1124,50,0.2353,Alcohol
+GSE113012,Alcohol (prenatal),4025,1124,200,0.1791,Alcohol
 GSE114753,Tobacco,5462,197,200,0.0398,Tobacco
 GSE117859,Tobacco,10583,19,200,0.005,Tobacco
-GSE117860,Tobacco,16948,27,50,0.3137,Tobacco
-GSE118570,Cocaine,215,123,50,0.2353,Cocaine
-GSE128401,Alcohol,0,0,50,1.0,Alcohol
+GSE117860,Tobacco,16948,27,200,0.2886,Tobacco
+GSE118570,Cocaine,215,123,200,0.2289,Cocaine
+GSE128401,Alcohol,0,0,200,1.0,Alcohol
 GSE133062,Tobacco,60770,37495,200,0.005,Tobacco
-GSE138348,Tobacco (e-cigarette),0,0,50,1.0,Tobacco
-GSE147040,Tobacco,22,0,50,0.6078,Tobacco
-GSE147430,Tobacco,29353,5156,50,0.1373,Tobacco
+GSE138348,Tobacco (e-cigarette),0,0,200,1.0,Tobacco
+GSE147040,Tobacco,22,0,200,0.3483,Tobacco
+GSE147430,Tobacco,29353,5156,200,0.1592,Tobacco
 GSE151017,Tobacco,75515,40940,200,0.005,Tobacco
-GSE151485,Opioid (prescribed),1,0,50,0.8235,Opioid
-GSE154971,Methamphetamine,2509,1555,50,0.1765,Methamphetamine
+GSE151485,Opioid (prescribed),1,0,200,0.8756,Opioid
+GSE154971,Methamphetamine,2509,1555,200,0.1095,Methamphetamine
 GSE164822,Opioid,60654,174,200,0.1244,Opioid
 GSE169598,Tobacco (prenatal),8386,1294,200,0.01,Tobacco
-GSE201532,Tobacco (cessation),0,0,50,1.0,Tobacco
-GSE224807,Tobacco,0,0,50,1.0,Tobacco
-GSE240130,Tobacco (e-cigarette),697927,65880,50,0.6667,Tobacco
+GSE201532,Tobacco (cessation),0,0,200,1.0,Tobacco
+GSE224807,Tobacco,0,0,200,1.0,Tobacco
+GSE240130,Tobacco (e-cigarette),697927,65880,200,0.6468,Tobacco
 GSE252169,Tobacco (prenatal),20549,758,200,0.0348,Tobacco
 GSE252501a,Alcohol,61210,21,200,0.0448,Alcohol
-GSE252501b,Alcohol,88702,21,50,0.1373,Alcohol
-GSE280233,Tobacco (chewing),0,0,50,0.3922,Tobacco
-GSE287261,Ketamine (therapeutic),16798,414,50,1.0,Ketamine
-GSE293262,Methamphetamine,0,0,50,1.0,Methamphetamine
-GSE296328,Tobacco,1,0,50,0.1373,Tobacco
+GSE252501b,Alcohol,88702,21,200,0.0995,Alcohol
+GSE280233,Tobacco (chewing),0,0,200,0.3731,Tobacco
+GSE287261,Ketamine (therapeutic),16798,414,200,1.0,Ketamine
+GSE293262,Methamphetamine,0,0,200,1.0,Methamphetamine
+GSE296328,Tobacco,1,0,200,0.1144,Tobacco
 GSE318669,Tobacco,133402,28346,200,0.0149,Tobacco
 GSE49393,Alcohol,55264,1099,200,0.0398,Alcohol
-GSE50660,Tobacco,1922,64,50,0.4706,Tobacco
+GSE50660,Tobacco,1922,64,200,0.4478,Tobacco
 GSE53045,Tobacco,162651,3097,200,0.005,Tobacco
-GSE57853,Alcohol,893,52,50,0.3137,Alcohol
+GSE57853,Alcohol,893,52,200,0.2935,Alcohol
 GSE59550,Tobacco,13444,274,200,0.0846,Tobacco
 GSE60753,Alcohol,168733,58858,200,0.0249,Alcohol
-GSE64316,Tobacco (prenatal),0,0,50,1.0,Tobacco
+GSE64316,Tobacco (prenatal),0,0,200,1.0,Tobacco
 GSE65428,Alcohol (prenatal),531,42,200,0.0547,Alcohol
 GSE77056,Cocaine,20613,453,200,0.01,Cocaine
 GSE80261,Alcohol (prenatal),24777,964,200,0.01,Alcohol
 GSE85210,Tobacco,78501,353,200,0.005,Tobacco
-GSE89181,Tobacco,10911,10440,50,0.1569,Tobacco
-GSE90871,Tobacco (prenatal),0,0,50,1.0,Tobacco
-GSE92511,Tobacco,61,11,50,0.1373,Tobacco
+GSE89181,Tobacco,10911,10440,200,0.1095,Tobacco
+GSE90871,Tobacco (prenatal),0,0,200,1.0,Tobacco
+GSE92511,Tobacco,61,11,200,0.1841,Tobacco
 GSE94876a,Tobacco,94744,31676,200,0.0348,Tobacco
-GSE94876b,Tobacco (smokeless),8798,106,50,0.4902,Tobacco
-GSE98876,Alcohol,0,0,50,1.0,Alcohol
+GSE94876b,Tobacco (smokeless),8798,106,200,0.1841,Tobacco
+GSE98876,Alcohol,0,0,200,1.0,Alcohol
 GSE98203,Opioid (heroin),19358,267,200,0.0199,Opioid
