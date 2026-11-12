@@ -160,7 +160,7 @@ h_alt, h_ox = kutu(K1X, ALT_UST, SOL_W,
 
 i_alt, i_ox = kutu(K3X + K3W - SAG_W, ALT_UST, SAG_W,
     "Reanalysed with one uniform pipeline (n = 47 GEO series)",
-    ["49 exposure contrasts; 5,421 samples (Tables 3 and B1)",
+    ["49 exposure contrasts; 5,375 samples (Tables 3 and B1)",
      "Not reanalysable (n = 11): in vitro 4 · sequencing or "
      "region-level 3 · no processed matrix 1 · no exposure labels 1 · "
      "raw IDAT only 2 (Table A2)"], vurgu=True)
