@@ -65,8 +65,23 @@ be taken in stages. `scripts/partiyi_kostur.sh <key>...` runs a batch and
 deletes each cache once its contrast reaches the target, which matters because
 the intermediate matrices run to hundreds of megabytes each.
 
+`scripts/conv_all.py` produces `tables/calib_convergence.csv`. It runs no new
+permutations: it draws subsets of each contrast's stored 200 null counts,
+without replacement, and reports how much the empirical p and the calibration
+decision move at smaller counts. The earlier version of this table covered only
+the 22 contrasts that had reached 200 permutations, which were the ones near
+the decision threshold and so the least stable; recomputing it over all 49
+raises the agreement at ten permutations from 14% to 61% and widens the spread
+of p, because the full set includes many contrasts that are nowhere near the
+threshold and never flip. The figures quoted in the manuscript are the all-49
+ones: an SD of the empirical p of 0.056 at ten permutations, 0.024 at fifty,
+0.014 at one hundred and 0.008 at one hundred and fifty, agreeing with the
+200-permutation decision in 61%, 91%, 97% and 98% of resamples.
+
 `scripts/fig_calib.py` reads `tables/calibration_all49.csv` and
-`tables/calib_convergence.csv` and writes the three-panel calibration figure.
+`tables/calib_convergence.csv` and writes the three-panel calibration figure to
+`figures/F_calib.png`. Its panel was also too short for 49 rows, so the
+contrast labels overlapped into illegibility until the height was raised.
 
 The source series are not held here. `scripts/cfg.py` names them, and the
 loader fetches each from GEO on first use and caches it locally.
