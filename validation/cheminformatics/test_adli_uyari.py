@@ -183,6 +183,25 @@ def main():
             "tespit edilmiştir" not in " ".join(u4["beyan"]),
             "uyusmazlikta analitik kanit kimlik beyani kurmamali")
 
+    print("\n12a. ad dogrulanmamissa kimlik beyani kurulmaz")
+    for durum in ("kapsam dışı", "bilinmiyor", ""):
+        d = temel(ad_yapi_capraz_kontrolu={"durum": durum},
+                  referans_madde="Morfin")
+        uu = au.uyari(d, [], TAM_ANALITIK)
+        denetle("durum=%-12r kimlik beyani yok" % (durum or "-"),
+                "tespit edilmiştir" not in " ".join(uu["beyan"]),
+                "ad yapiyla karsilastirilmadan madde adiyla anilmamali")
+
+    print("\n12b. UYUMSUZ buyuk harfle de kisa devre yapar")
+    d = temel(ad_yapi_capraz_kontrolu={"durum": "UYUMSUZ", "aciklama": ""},
+              referans_madde="Morfin")
+    uu = au.uyari(d, [{"rule_id": "SYNTHETIC_CANNABINOID"}], TAM_ANALITIK)
+    denetle("kanit duzeyi belirsiz", uu["kanit_duzeyi"] == au.DUZEY_BELIRSIZ,
+            "degerlendirme modulu bu alani buyuk harfle donduruyor")
+    denetle("sinif beyani bastirildi",
+            "kannabinoid" not in " ".join(uu["beyan"]),
+            "uyusmazlikta sinif beyani kurulmamali")
+
     print("\n12. uygulanmis yontem yeniden onerilmez")
     denetle("NMR tekrar onerilmedi",
             not any(o.startswith("Tam yapı aydınlatması") for o in u["oneriler"]),

@@ -386,10 +386,13 @@ that would be needed to defend it, supplied through the optional `analitik`
 argument, and when the evidence is absent the missing pieces are written out as
 the work still to be done.
 
-Identification requires three things to be on record, after SWGDRUG category A:
-a structure-specific confirmatory technique (GC-MS, LC-HRMS or NMR), comparison
-against a certified reference standard, and a recorded retention-time and
-spectral match. With all three, the statement reads "X was detected in the
+Identification requires four things to be on record. Three come from SWGDRUG
+category A: a structure-specific confirmatory technique (GC-MS, LC-HRMS or
+NMR), comparison against a certified reference standard, and a recorded
+retention-time and spectral match. The fourth is that the reported name agrees
+with the structure, because the statement names the substance. A cross-check
+that returns "kapsam dışı" means the name was never compared against the
+structure at all, and that is not a basis for naming it. With all three, the statement reads "X was detected in the
 sample" and names the techniques. With any missing, it falls back to "the
 structure submitted is consistent with the record for X" and each missing
 condition becomes a recommendation.
@@ -450,6 +453,33 @@ plain control finding; that several matching classes are not collapsed to one;
 that a performed technique is not recommended again; and that a repeated
 sentence is not emitted twice.
 
+## One entry, one statement
+
+`degerlendir(veri, kontrol_sorgusu=True, analitik=None)` runs the whole chain:
+structure properties, name-structure cross-check, control status, class
+assignment and the statement. It returns the statement under `beyan` and its
+rendered text under `beyan_metni`, so a caller no longer has to sequence the
+modules by hand. The command-line path reads the analytical evidence from an
+optional `analitik` field of the input JSON and prints the rendered statement
+on stderr beside the JSON report. If a sub-module cannot be loaded the
+assessment still completes and says what was lost under `modul_uyarilari`,
+rather than failing.
+
+`test_uctan_uca.py` covers the wiring rather than the wording, offline with the
+control lookup switched off.
+
+Writing it caught two defects, both in the identification claim and both
+serious. The cross-check field comes back as `uyumlu`, `kapsam dışı` or — in
+one branch — an upper-case `UYUMSUZ`, and the statement compared it
+case-sensitively against the lower-case form, so a true mismatch never
+short-circuited anything. Separately, identification was gated only on the
+analytical conditions, so a name that had never been compared against the
+structure still produced a statement naming it. Together these meant that
+"Morfin" submitted with a JWH-018 structure and complete analytical evidence
+was reported as morphine detected, at the highest identity level. The
+comparison is now case-insensitive and name-structure agreement is the fourth
+identification condition.
+
 ## Scope
 
 This validates structural classification: given a structure, which class it
@@ -475,4 +505,6 @@ manuscript was corrected accordingly.
 | `test_adli_uyari.py` | offline branch checks on the forensic statement |
 | `audit_incb_cas.py` | cross-checks every parsed CAS number against PubChem |
 | `test_dogal_materyal.py` | offline checks on the non-structural records |
+| `test_uctan_uca.py` | offline checks that the chain runs end to end |
+| `conftest.py` | pytest paths, and exclusion of the network suite |
 | `incb_cas_audit.csv` | per-record result of that cross-check |

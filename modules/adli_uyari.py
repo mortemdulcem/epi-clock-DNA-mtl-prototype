@@ -43,6 +43,8 @@ DOGRULAYICI_YONTEM = {
 # Kimlik beyanı için gereken üç koşul. Üçü birden sağlanmadan "tespit
 # edilmiştir" denmez; eksik olan, önerilere ne yapılacağı olarak yazılır.
 KIMLIK_KOSULLARI = (
+    ("ad_yapi_uyumu", "bildirilen madde adı ile yapının uyumunun "
+                      "doğrulanması"),
     ("dogrulayici_yontem", "yapıya özgü doğrulayıcı analiz (GC-MS, LC-HRMS "
                            "veya NMR)"),
     ("referans_standart", "sertifikalı referans standart ile karşılaştırma"),
@@ -59,11 +61,28 @@ YENILIK_KOSULLARI = (
 )
 
 
-def _analitik_durum(analitik):
+def _capraz_durum(capraz):
+    """
+    Çapraz kontrol durumunu küçük harfe indirir.
+
+    Değerlendirme modülü bu alanı yerine göre 'uyumlu', 'kapsam dışı' ya da
+    büyük harfle 'UYUMSUZ' döndürüyor; büyük/küçük harf duyarlı bir
+    karşılaştırma uyuşmazlığı kaçırıyordu.
+    """
+    return str((capraz or {}).get("durum") or "").strip().lower()
+
+
+def _analitik_durum(analitik, capraz=None):
     """Kimlik koşullarının hangisinin sağlandığını döner."""
     a = analitik or {}
     yontemler = {str(y).strip().upper() for y in (a.get("yontemler") or [])}
     return {
+        # Kimlik beyanı maddeyi ADIYLA anar. Bu yüzden adın yapıyla uyumu
+        # doğrulanmış olmalıdır: 'kapsam dışı' ya da bilinmeyen bir durumda
+        # ad hiç karşılaştırılmamıştır ve beyan kurulamaz. Aksi hâlde
+        # "Morfin" adıyla başka bir yapı verildiğinde modül morfin tespit
+        # edildiğini yazıyordu.
+        "ad_yapi_uyumu": _capraz_durum(capraz) == "uyumlu",
         "dogrulayici_yontem": bool(yontemler & DOGRULAYICI_YONTEM),
         "referans_standart": bool(a.get("referans_standart")),
         "spektral_eslesme": bool(a.get("spektral_eslesme")),
@@ -153,7 +172,7 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
     # 1. Kimlik: yapı ile bildirilen ad uyuşmuyorsa hiçbir alt beyan
     #    kurulamaz, çünkü bundan sonraki her cümle yapıya dayanır.
     # ------------------------------------------------------------------
-    if capraz.get("durum") == "uyumsuz":
+    if _capraz_durum(capraz) == "uyumsuz":
         beyan.append(
             "Bildirilen madde adı ile girilen yapı birbiriyle uyuşmamaktadır. "
             "Bu uyuşmazlık giderilmeden madde hakkında beyan kurulamaz.")
@@ -161,7 +180,7 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
                      "yapı, numunenin kendi analitik verisinden yeniden kurulmalı.")
         return _paketle(degerlendirme, tarih, DUZEY_BELIRSIZ, beyan, oneri, cekince)
 
-    kimlik = _analitik_durum(analitik)
+    kimlik = _analitik_durum(analitik, capraz)
     eksik_kimlik = [etiket for alan, etiket in KIMLIK_KOSULLARI
                     if not kimlik[alan]]
 
@@ -176,7 +195,7 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
             % (degerlendirme.get("referans_madde") or "bildirilen madde",
                ", ".join(kimlik["yontemler"])))
     else:
-        if capraz.get("durum") == "uyumlu":
+        if _capraz_durum(capraz) == "uyumlu":
             beyan.append(
                 "Girilen yapı, bildirilen madde adının referans kaydıyla "
                 "uyumludur. Kimlik beyanı için gereken analitik koşullar "

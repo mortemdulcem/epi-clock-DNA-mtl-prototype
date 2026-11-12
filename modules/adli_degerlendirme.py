@@ -317,7 +317,22 @@ def _kontrol_statusu(smiles, calistir):
                                 "olduğunu göstermez."}
 
 
-def degerlendir(veri, kontrol_sorgusu=True):
+def _modul(ad):
+    """modules dizinindeki bir kardeş modülü içe aktarır.
+
+    Bu dosya paket içinden de, doğrudan dosya yolundan da yüklenebildiği
+    için göreli içe aktarma her zaman çalışmaz.
+    """
+    import importlib
+    import os
+    import sys
+    burasi = os.path.dirname(os.path.abspath(__file__))
+    if burasi not in sys.path:
+        sys.path.insert(0, burasi)
+    return importlib.import_module(ad)
+
+
+def degerlendir(veri, kontrol_sorgusu=True, analitik=None):
     ozellikler = yapidan_ozellikler(veri["referans_smiles"])
     kontrol = _kontrol_statusu(veri["referans_smiles"], kontrol_sorgusu)
     capraz = ad_yapi_capraz_kontrol(veri["referans_madde"],
@@ -380,7 +395,7 @@ def degerlendir(veri, kontrol_sorgusu=True):
             "Değerlendirilecek analitik bulgu sağlanmadı."
         )
 
-    return {
+    rapor = {
         "numune_kodu": veri["numune_kodu"],
         "referans_madde": veri["referans_madde"],
         "referans_smiles": veri["referans_smiles"],
@@ -404,6 +419,27 @@ def degerlendir(veri, kontrol_sorgusu=True):
                          else "Uzman incelemesi gerektiren ön değerlendirme"),
     }
 
+    # Sınıf ataması ve rapora yazılacak beyan. İkisi de burada üretilir ki
+    # çağıranın ayrı modülleri elle sıralaması gerekmesin: tek girişten tek
+    # beyana. Sınıf atanamazsa beyan sınıfsız kurulur, hata vermez.
+    try:
+        siniflar = _modul("markush_matcher_patch").classify(
+            veri["referans_smiles"])
+    except Exception as hata:
+        siniflar = None
+        rapor.setdefault("modul_uyarilari", []).append(
+            "Sınıf ataması yapılamadı: %s" % hata)
+
+    try:
+        uyari_modulu = _modul("adli_uyari")
+        rapor["beyan"] = uyari_modulu.uyari(rapor, siniflar, analitik)
+        rapor["beyan_metni"] = uyari_modulu.metin(rapor["beyan"])
+    except Exception as hata:
+        rapor.setdefault("modul_uyarilari", []).append(
+            "Beyan üretilemedi: %s" % hata)
+
+    return rapor
+
 
 def main():
     if len(sys.argv) != 2:
@@ -414,8 +450,14 @@ def main():
         dosya = Path(sys.argv[1])
         veri = json.loads(dosya.read_text(encoding="utf-8"))
         girdi_dogrula(veri)
-        rapor = degerlendir(veri)
+        # Analitik kanıt girdi dosyasının isteğe bağlı "analitik" alanından
+        # alınır; verilmezse beyan yapı uyumu düzeyinde kalır ve eksik
+        # koşullar ileri tetkik olarak yazılır.
+        rapor = degerlendir(veri, analitik=veri.get("analitik"))
         print(json.dumps(rapor, ensure_ascii=False, indent=2))
+        if rapor.get("beyan_metni"):
+            print("\n" + "-" * 68, file=sys.stderr)
+            print(rapor["beyan_metni"], file=sys.stderr)
 
     except (OSError, ValueError, json.JSONDecodeError) as hata:
         print(f"HATA: {hata}", file=sys.stderr)
