@@ -299,6 +299,67 @@ counts.
 and returns the discrepancies. When a newer edition is placed in `data/incb/`
 the counts will differ; that is a prompt to review rather than a failure.
 
+## Records with no single structure
+
+Of the Yellow List's 177 substances, 33 do not correspond to one chemical
+structure, so no structural route — SMILES to PubChem to CAS — can ever match
+them. They are the reason cannabis and opium came back with no PubChem compound
+record in the audit above: that is the nature of the record, not a parsing
+defect. `modules/dogal_materyal.py` gives those records a non-structural route
+and `audit_incb_cas.py` now classifies them as `yapisal_eslesme_beklenmez`
+rather than flagging them.
+
+The 33 split into three kinds, and the distinction comes from the source's own
+wording:
+
+- Botanical material: cannabis (the flowering or fruiting tops), cannabis
+  resin, extracts and tinctures, coca leaf, opium (the coagulated juice of
+  *Papaver somniferum* L.).
+- Preparation and intermediate raw material: concentrate of poppy straw.
+- Reporting category: the concentrate-of-poppy-straw grades and their totals —
+  gross weight, anhydrous morphine, codeine, thebaine and oripavine alkaloid
+  equivalents, and the NX totals across all varieties. These belong to the
+  Board's estimates and statistics system and are not things a laboratory
+  identifies, so they are recognised and then deliberately not offered as
+  identification targets.
+
+Each material record carries the source's own definition, the botanical
+species, the marker compounds, the minimum number of markers for its profile,
+the examination required and a differential note. Marker CAS numbers were
+resolved from PubChem with their CIDs recorded and check digits verified.
+
+### A marker is not an identification
+
+Finding one marker does not identify the material, and the module is built so
+it cannot be read that way. Morphine in a sample does not make the sample
+opium — pharmaceutical morphine is also morphine. What indicates opium is the
+alkaloid profile as a whole: morphine with codeine, thebaine, papaverine and
+noscapine. So `belirtec_ile()` reports how much of the expected profile is
+present and sets `profil_tam` only at the record's own minimum; the
+differential note spells out what the finding does not exclude, including that
+the absence of papaverine and noscapine favours a purified alkaloid.
+
+A completed profile is treated as a control finding, with its own evidence
+level, and it suppresses the no-match and novelty branches. Without that
+ordering the report contradicted itself: it stated that the substance was not
+recorded in the editions consulted while also stating that the profile matched
+opium, which is a Schedule I record of the 1961 Convention.
+
+Identification of botanical material rests on examination the code cannot
+perform, so the statement says so. With the profile complete but no botanical
+examination on record, it reads that the markers are consistent with the record
+and that identification rests on botanical examination, and the required
+examination becomes a recommendation. With `botanik_inceleme` supplied, it
+states the agreement and carries the differential note. For a preparation the
+wording points to determination of the dominant alkaloid instead, since that is
+what sets the grade.
+
+`test_dogal_materyal.py` runs offline: 21 checks covering the classification of
+all three kinds, that a single marker never completes a profile, that a
+completed profile suppresses the no-match and novelty statements, that the
+botanical requirement is stated, and that reporting categories are not
+presented as identification targets.
+
 ### What absence means
 
 A substance not found in these lists is not thereby uncontrolled. National
@@ -413,4 +474,5 @@ manuscript was corrected accordingly.
 | `test_incb_listeleri.py` | offline checks on the four INCB list parsers |
 | `test_adli_uyari.py` | offline branch checks on the forensic statement |
 | `audit_incb_cas.py` | cross-checks every parsed CAS number against PubChem |
+| `test_dogal_materyal.py` | offline checks on the non-structural records |
 | `incb_cas_audit.csv` | per-record result of that cross-check |

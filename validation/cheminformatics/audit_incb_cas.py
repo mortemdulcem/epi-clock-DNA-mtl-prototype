@@ -25,6 +25,7 @@ KOK = os.path.dirname(os.path.dirname(BURASI))
 sys.path.insert(0, os.path.join(KOK, "modules"))
 
 import incb_listeleri as il                                    # noqa: E402
+import dogal_materyal as dm                                    # noqa: E402
 
 PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound"
 BEKLE = 0.22
@@ -56,6 +57,22 @@ def main():
             if a:
                 parcali.extend(re.split(r"[;,/]\s*", a))
         sade_adlar = {_sade(a) for a in parcali if _sade(a)}
+
+        # Bitkisel materyal ve bildirim kategorilerinde PubChem'de bileşik
+        # karşılığı bulunmaması beklenir: kayıt tek yapıya karşılık gelmez.
+        if not dm.yapisal_eslesme_beklenir_mi(k.get("ids_kodu", ""),
+                                              k.get("kimyasal_ad", "")):
+            satirlar.append({
+                "liste": k["liste"], "ids_kodu": k.get("ids_kodu", ""),
+                "ad": k.get("ad", ""), "cizelge": k.get("cizelge", ""),
+                "cas": cas, "pubchem_cid": "",
+                "durum": "yapisal_eslesme_beklenmez",
+                "pubchem_adlari": dm.kayit_turu(k.get("ids_kodu", ""),
+                                                k.get("kimyasal_ad", "")) or "",
+            })
+            sayac["yapisal_eslesme_beklenmez"] = sayac.get(
+                "yapisal_eslesme_beklenmez", 0) + 1
+            continue
 
         cid, durum, pubchem_ad = "", "", ""
         try:

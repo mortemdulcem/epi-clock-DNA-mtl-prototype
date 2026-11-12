@@ -25,6 +25,11 @@ import datetime
 DUZEY_TAM = "tam yapısal eşleşme"
 DUZEY_YAKIN = "aynı bağlanabilirlik (stereoizomer/tuz/izotopolog)"
 DUZEY_DUZENLEYICI = "yalnızca düzenleyici kayıt beyanı"
+DUZEY_MATERYAL = "bitkisel materyal/preparat profili uyumlu"
+
+# dogal_materyal.TUR_BITKISEL ile aynı değer. Bu modül yalnızca sözlük
+# biçimlendirir ve başka modüle bağımlı değildir; değer burada yinelenir.
+TUR_BITKISEL = "bitkisel materyal"
 DUZEY_YOK = "sorgulanan kayıtlarda eşleşme yok"
 DUZEY_BELIRSIZ = "değerlendirilemedi"
 
@@ -118,6 +123,8 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
                       ewa_kontrolu       UNODC EWA sorgusu sonucu
                       euda_kontrolu      EUDA sorgusu sonucu
                       literatur_taramasi literatür taraması sonucu
+                      botanik_inceleme   bitkisel materyalde makroskopik ve
+                                         mikroskopik inceleme bulgusu
                     Verilmezse beyan yapı uyumu düzeyinde kalır ve eksik
                     koşullar ileri tetkik olarak yazılır.
     """
@@ -126,6 +133,15 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
     incb = ks.get("incb") or {}
     capraz = degerlendirme.get("ad_yapi_capraz_kontrolu") or {}
     ozellik = degerlendirme.get("yapidan_hesaplanan_ozellikler") or {}
+
+    # Tek yapıya karşılık gelmeyen kayıtlar kontrol dallarından önce
+    # hesaplanır: profili tamamlanmış bir bitkisel materyal, kontrol
+    # listesinde kayıtlı bir maddedir ve "eşleşme yok" ile yenilik
+    # dalının kurulmasını engellemesi gerekir.
+    isaretler = (degerlendirme.get("kontrol_statusu") or {}).get(
+        "dogal_materyal_isaretleri") or []
+    tam_profil = [m for m in isaretler if m.get("profil_tam")]
+    eksik_profil = [m for m in isaretler if not m.get("profil_tam")]
 
     tam = incb.get("eslesmeler") or []
     yakin = incb.get("baglanabilirlik_eslesmeleri") or []
@@ -237,6 +253,16 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
         oneri.append("Numune, listelenen izomerin/tuzun referans standardıyla "
                      "karşılaştırılmalı; gerekiyorsa kiral ayırma uygulanmalı.")
 
+    elif tam_profil:
+        duzey = DUZEY_MATERYAL
+        for m in tam_profil:
+            beyan.append(
+                "Madde, %s kapsamında %s, Çizelge %s altında denetim "
+                "altındadır; kayıt tek bir kimyasal yapıya karşılık "
+                "gelmediği için eşleşme belirteç profili üzerinden "
+                "kurulmuştur."
+                % (m["sozlesme"], m["ad"], m["cizelge"]))
+
     elif ifadeler:
         duzey = DUZEY_DUZENLEYICI
         beyan.append(
@@ -287,6 +313,56 @@ def uyari(degerlendirme, siniflar=None, analitik=None, bugun=None):
             # biçimde yazıldığı için burada yinelenmez.
             oneri.append("Madde, denetim altında olmadığı sonucuna varılmadan "
                          "erken uyarı sistemine bildirilmeli.")
+
+    # ------------------------------------------------------------------
+    # 3b. Tek yapıya karşılık gelmeyen kayıtlar: bitkisel materyal ve
+    #     preparatlar. Belirteç bileşiğin bulunması materyalin teşhisi
+    #     değildir; profilin bütünü ve bitkisel materyalde botanik
+    #     inceleme gerekir.
+    # ------------------------------------------------------------------
+    if isaretler:
+        botanik = bool((analitik or {}).get("botanik_inceleme"))
+
+        if tam_profil and botanik:
+            for m in tam_profil:
+                beyan.append(
+                    "Numunenin alkaloit/kannabinoit profili ve botanik "
+                    "inceleme bulguları %s kaydıyla (%s) uyumludur: beklenen "
+                    "%d belirteçten %d'i saptanmıştır."
+                    % (m["ad"], m["botanik"], m["beklenen_belirtec_sayisi"],
+                       m["bulunan_belirtec_sayisi"]))
+                beyan.append("Ayırıcı değerlendirme: %s" % m["ayirici_degerlendirme"])
+        elif tam_profil:
+            for m in tam_profil:
+                # Bitkisel materyalde teşhis botanik incelemeye dayanır;
+                # preparat ve ara hammaddede baskın alkaloidin tayinine.
+                if m["tur"] == TUR_BITKISEL:
+                    dayanak = ("Bitkisel materyalde kimlik beyanı botanik "
+                               "incelemeye dayandığı için")
+                else:
+                    dayanak = ("Preparat kaydında derece ataması baskın "
+                               "alkaloidin tayinine dayandığı için")
+                beyan.append(
+                    "Numunede saptanan belirteçler %s kaydının beklenen "
+                    "profiliyle uyumludur (%d/%d belirteç). %s bu bulgu tek "
+                    "başına teşhis oluşturmaz."
+                    % (m["ad"], m["bulunan_belirtec_sayisi"],
+                       m["beklenen_belirtec_sayisi"], dayanak))
+                oneri.append("%s için gereken: %s." % (m["ad"], m["gereken_inceleme"]))
+
+        for m in eksik_profil:
+            beyan.append(
+                "Saptanan belirteç %s kaydını akla getirmekle birlikte "
+                "beklenen profilin %d/%d'i bulunmuştur; bu bulgu materyali "
+                "göstermeye yetmez."
+                % (m["ad"], m["bulunan_belirtec_sayisi"],
+                   m["beklenen_belirtec_sayisi"]))
+            oneri.append(
+                "%s olasılığını değerlendirmek için profilin tamamı "
+                "aranmalı: %s." % (m["ad"], ", ".join(
+                    b["ad"] for b in m["bulunan_belirtecler"]) or "-"))
+            cekince.append("Ayırıcı değerlendirme (%s): %s"
+                           % (m["ad"], m["ayirici_degerlendirme"]))
 
     # ------------------------------------------------------------------
     # 4. Analitik öneri: yalnızca verideki belirli bir eksikliğe karşılık

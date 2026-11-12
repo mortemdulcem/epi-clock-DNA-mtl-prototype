@@ -27,6 +27,15 @@ import urllib.request
 from rdkit import Chem, RDLogger
 
 try:
+    from . import dogal_materyal
+except ImportError:
+    import sys as _s
+    _b = os.path.dirname(os.path.abspath(__file__))
+    if _b not in _s.path:
+        _s.path.insert(0, _b)
+    import dogal_materyal
+
+try:
     from . import incb_listeleri
 except ImportError:
     # Bu dosya adli_degerlendirme tarafından paket dışında, doğrudan dosya
@@ -311,6 +320,19 @@ def kontrol_statusu(smiles, sorgu_tarihi=None):
     # Karar: iki kaynaktan herhangi birinde kayıt varsa madde kontrol
     # altındadır. INCB listesi sözleşme kaynaklı olduğu için PubChem'de
     # düzenleyici beyan bulunmasa da tek başına yeterlidir.
+    # Sorgulanan yapı bir bitkisel materyalin belirteç bileşiği olabilir.
+    # Bu kayıtlar tek yapıya karşılık gelmediği için CAS eşlemesiyle
+    # bulunamazlar; belirteç üzerinden işaret edilirler. İşaret teşhis
+    # değildir ve ayrı bir alanda, kendi çekincesiyle taşınır.
+    materyal = dogal_materyal.belirtec_ile(cas_listesi)
+    if materyal:
+        temel["dogal_materyal_isaretleri"] = materyal
+        temel["dogal_materyal_notu"] = (
+            "Sorgulanan bileşik, tek yapıya karşılık gelmeyen bir ya da daha "
+            "çok kontrol kaydının belirteç bileşiğidir. Belirtecin bulunması "
+            "materyalin teşhisi değildir: materyali gösteren şey beklenen "
+            "profilin bütünü ve bitkisel materyalde botanik incelemedir.")
+
     yakin_eslesme = incb.get("baglanabilirlik_eslesmeleri") or []
     if ifadeler or incb["eslesmeler"] or yakin_eslesme:
         nerede = []
