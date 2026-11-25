@@ -1,0 +1,4 @@
+set,sites,catalogue_sites_total,catalogue_sites_in_background,overlap,expected,fold_enrichment,percent_of_set,hypergeometric_p
+tobacco_replicated,3625,24939,22706,1466,170.6,8.59,40.4,0.0
+tobacco_meta,11650,24939,22706,3654,548.4,6.66,31.4,0.0
+alcohol_meta,9310,13279,10790,1254,225.4,5.56,13.5,0.0

@@ -33,6 +33,11 @@ aracı olarak tasarlanmıştır.
 | `tests/` | Birim testleri |
 | `scripts/`, `ci/`, `configs/` | Çalıştırma, ortam ve yapılandırma dosyaları |
 | `docs/` | Model kartı |
+| `permutation_calibration/` | 49 kontrastın etiket-permütasyonu kalibrasyonu, λ duyarlılık analizi ve plaka karıştırıcı incelemesi |
+| `machine_learning/` | Denetimli sınıflandırma: iç çapraz doğrulama, dış kohort uygulaması, fold düzeyi sonuçlar, karışıklık matrisleri ve SHAP |
+| `meta_analysis/` | Kohortlar arası meta-analiz ve makalenin bildirdiği bölge kümeleri |
+| `ewas_catalog_crosscheck/` | EWAS Catalog ile bağımsız karşılaştırma ve madde sınıfı başına yayımlanmış kanıt envanteri |
+| `extensions/` | Makaleye dahil edilmeyen ek analizler, dahil edilmeme gerekçeleriyle |
 
 ## Platform çekirdeği (`modules/`)
 

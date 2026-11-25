@@ -1,0 +1,17 @@
+{
+ "key": "E-MTAB-11445",
+ "sub": "Tobacco",
+ "tissue": "Saliva",
+ "platform": "EPIC",
+ "n_exposed": 117,
+ "n_control": 149,
+ "n_cov_known": 2,
+ "n_pc": 5,
+ "n_cpg": 862927,
+ "fdr05": 11933,
+ "fdr05_db05": 19,
+ "lambda_gc": 1.7920292530776225,
+ "max_abs_dbeta": 0.12052955832763024,
+ "ahrr_t": -3.812010676305625,
+ "ahrr_db": -0.02298143025275512
+}
