@@ -44,7 +44,7 @@ except ImportError:
     import sys as _sys
     _burasi = os.path.dirname(os.path.abspath(__file__))
     if _burasi not in _sys.path:
-        _sys.path.insert(0, _burasi)
+        _sys.path.append(_burasi)
     import incb_listeleri
 
 RDLogger.DisableLog('rdApp.*')

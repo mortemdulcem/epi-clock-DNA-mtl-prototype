@@ -328,7 +328,7 @@ def _modul(ad):
     import sys
     burasi = os.path.dirname(os.path.abspath(__file__))
     if burasi not in sys.path:
-        sys.path.insert(0, burasi)
+        sys.path.append(burasi)
     return importlib.import_module(ad)
 
 
