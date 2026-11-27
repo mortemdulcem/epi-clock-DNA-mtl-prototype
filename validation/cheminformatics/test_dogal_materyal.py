@@ -15,7 +15,9 @@ import sys
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
 KOK = os.path.dirname(os.path.dirname(BURASI))
-sys.path.insert(0, os.path.join(KOK, "modules"))
+# Sona ekliyoruz: basa eklenince modules/statistics.py standart
+# kutuphanenin statistics modulunu golgeliyor (bkz. conftest.py).
+sys.path.append(os.path.join(KOK, "modules"))
 
 import adli_uyari as au                                        # noqa: E402
 import dogal_materyal as dm                                    # noqa: E402
