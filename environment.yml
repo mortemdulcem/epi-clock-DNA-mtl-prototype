@@ -11,6 +11,14 @@ dependencies:
   - rdkit
   - poppler
   - scikit-learn
+  # modules/__init__.py sekiz alt modulu dogrudan import ediyor; zinciri bunlar tamamliyor
+  - scipy
+  - statsmodels
+  - seaborn
+  - plotly
+  - xgboost
+  - reportlab
+  - sqlalchemy
   - matplotlib
   - pyyaml
   - joblib
