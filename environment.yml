@@ -24,3 +24,5 @@ dependencies:
     - GEOparse
     - xmltodict
     - pubmed-parser
+    # modules/cheminformatics.py icin: PubChem sorgulari (test toplama aninda import edilir)
+    - pubchempy
