@@ -21,8 +21,12 @@ import sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODULLER = os.path.join(KOK, "modules")
+# sys.path'in BASINA degil SONUNA ekliyoruz. Basa eklendiginde
+# modules/statistics.py standart kutuphanenin statistics modulunu
+# golgeliyor ve ucuncu parti paketlerin "from statistics import
+# NormalDist" cagrisi ImportError veriyordu.
 if MODULLER not in sys.path:
-    sys.path.insert(0, MODULLER)
+    sys.path.append(MODULLER)
 
 
 # Ağ erişimi gerektiren, içe aktarma sırasında dışarıya çıkan paketler.
