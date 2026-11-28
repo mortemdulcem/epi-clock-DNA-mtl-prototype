@@ -1,8 +1,18 @@
 name: EpiClock Pipeline
 
+# DIKKAT: Bu akis su anda calismaz, bu yuzden otomatik (push) tetigi
+# kaldirildi ve yalnizca elle baslatilabilir hale getirildi. Iki eksik var:
+#
+#   1. requirements.txt depoda yok (bagimliliklar environment.yml'de).
+#   2. "python -m epi_clock ..." icin src/epi_clock/__main__.py yok; ayrica
+#      src/epi_clock/main.py'nin import ettigi ingest, features, train,
+#      evaluate, make_figures modulleri de pakette yok.
+#
+# Bunlar tamamlandiginda asagidaki push tetigini geri acabilirsiniz:
+#   push:
+#     branches: [main]
+
 on:
-  push:
-    branches: [main]
   workflow_dispatch:  # Manuel çalıştırma butonu
 
 jobs:
@@ -10,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
@@ -32,7 +42,7 @@ jobs:
           python -m epi_clock make_figures --config configs/default.yaml
 
       - name: Upload results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: results
           path: results/
