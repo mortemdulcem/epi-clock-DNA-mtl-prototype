@@ -15,7 +15,7 @@ import sys
 from docx import Document
 from deep_translator import GoogleTranslator
 
-SRC = "attached_assets/DNA_Metilasyon_Saatleriyle_Bağımlılık_1777114079284.docx"
+SRC = "manuscript/DNA_Metilasyon_Saatleriyle_Bagimlilik.docx"
 OUT_DIR = "figures/output/submission_package_EN"
 OUT = os.path.join(OUT_DIR, "02_Manuscript_Anonymized.docx")
 CACHE = "/tmp/translate_cache.json"

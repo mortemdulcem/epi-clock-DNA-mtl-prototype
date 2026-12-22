@@ -16,10 +16,10 @@ from docx import Document
 import pandas as pd
 from datetime import datetime
 
-TARGET = "attached_assets/DNA_Metilasyon_Saatleriyle_Bağımlılıkta_Epigenetik_Yaş_İvmel_1777112740836.docx"
+TARGET = "manuscript/DNA_Metilasyon_Saatleriyle_Bagimlilikta_Epigenetik_Yas_Ivmelenmesi.docx"
 PRIORS = [
-    "attached_assets/DNA_Metilasyon_Saatleriyle_Bağımlılıkta_Epigenetik_Yaş_İvmel_1769760544557.docx",
-    "attached_assets/EpiClock_v4_Tam_Makale_Profesyonel_1769687291095.docx",
+    "manuscript/onceki_surum_1.docx",
+    "manuscript/onceki_surum_2.docx",
 ]
 
 OUT_DIR = "figures/output"

@@ -1,14 +1,18 @@
 import numpy as np, pandas as pd, csv, json, os, sys, time
 import run2, calib
+
+import os
+DATA_DIR = os.environ.get("EPICLOCK_DATA_DIR", "data/emtab11445")
+
 N=int(sys.argv[1]); OUT='res2/EMTAB11445_null.json'
-U='/mnt/user-data/uploads/Downloads/em11445p/'
+U = DATA_DIR.rstrip('/') + '/'
 ids=[];V=[]
 for i in range(11):
     f=f'{U}ck_{i:03d}'; V.append(np.load(f+'.npy')); ids+=open(f+'.ids').read().split('\n')
 V=np.vstack(V); ids=np.asarray(ids)
 keep=np.char.startswith(ids.astype(str),'cg'); V=V[keep]; ids=ids[keep]
-hdr=open('/home/claude/emtab/s11445.txt').readline().rstrip('\n').split('\t')[1:]
-rows=list(csv.reader(open('/home/claude/emtab/E-MTAB-11445.sdrf'),delimiter='\t')); h=rows[0]
+hdr=open(os.path.join(DATA_DIR, 's11445.txt')).readline().rstrip('\n').split('\t')[1:]
+rows=list(csv.reader(open(os.path.join(DATA_DIR, 'E-MTAB-11445.sdrf')),delimiter='\t')); h=rows[0]
 ix={n:i for i,n in enumerate(h)}; meta={r[ix['Source Name']]:r for r in rows[1:]}
 smk=[meta[c][ix['characteristics[smoking]']].strip() for c in hdr]
 y=np.array([np.nan if s=='' else (0.0 if s=='none' else 1.0) for s in smk]); ok=~np.isnan(y)

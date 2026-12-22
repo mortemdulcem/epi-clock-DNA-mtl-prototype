@@ -15,6 +15,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
+import os
+FIG_DIR = os.environ.get("EPICLOCK_FIG_DIR", "figures/output")
+os.makedirs(FIG_DIR, exist_ok=True)
+
+
 GENISLIK, YUKSEKLIK = 6.53, 4.45
 GOVDE, BASLIK, ASAMA = 6.2, 6.6, 7.3
 KENAR, BANT = "0.25", "0.90"
@@ -186,6 +191,6 @@ ok(g_ox, g_alt, g_ox, ALT_UST + 0.060)                   # diger yontemler -> da
 ok(K1X + SOL_W, ALT_UST - 0.075, K3X + K3W - SAG_W, ALT_UST - 0.075)  # uygun -> cozumlenen
 
 print("en alt kenar: %.3f" % min(h_alt, i_alt))
-fig.savefig("/home/claude/ny/figs/Figure_2.png", dpi=400)
-fig.savefig("/home/claude/ny/figs/Figure_2.tif", dpi=600)
+fig.savefig(os.path.join(FIG_DIR, "Figure_2.png"), dpi=400)
+fig.savefig(os.path.join(FIG_DIR, "Figure_2.tif"), dpi=600)
 print("ok %.2fx%.2f inc" % (GENISLIK, YUKSEKLIK))

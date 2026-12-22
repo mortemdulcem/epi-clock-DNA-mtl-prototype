@@ -1,6 +1,11 @@
 import json,numpy as np,pandas as pd
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+import os
+FIG_DIR = os.environ.get("EPICLOCK_FIG_DIR", "figures/output")
+os.makedirs(FIG_DIR, exist_ok=True)
+
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.linewidth':.7})
 df=pd.read_csv('calibration_all49.csv'); cv=pd.read_csv('calib_convergence.csv')
 d2=df[df.nperm>=200].sort_values('p')
@@ -35,7 +40,7 @@ ax3=fig.add_subplot(gs[1,1]); g2=cv.groupby('N')['agree'].mean()
 ax3.plot(g2.index,g2.values,'o-',c='#d94801',ms=4,lw=1.3); ax3.axhline(.95,ls=':',c='grey',lw=.8)
 ax3.set_ylim(0,1.05); ax3.set_xlabel('Permutations'); ax3.set_ylabel('Agreement with the\n200-permutation call')
 ax3.set_title('(c) Stability of the calibration decision',fontsize=8,loc='left'); ax3.spines[['top','right']].set_visible(False)
-plt.savefig('/home/claude/ny/figs/F_calib.png',dpi=400,bbox_inches='tight')
-plt.savefig('/home/claude/ny/figs/F_calib.tif',dpi=600,bbox_inches='tight')
-plt.savefig('/home/claude/ny/figs/F_calib_p.png',dpi=105,bbox_inches='tight')
+plt.savefig(os.path.join(FIG_DIR, "F_calib.png"),dpi=400,bbox_inches='tight')
+plt.savefig(os.path.join(FIG_DIR, "F_calib.tif"),dpi=600,bbox_inches='tight')
+plt.savefig(os.path.join(FIG_DIR, "F_calib_p.png"),dpi=105,bbox_inches='tight')
 print('ok')

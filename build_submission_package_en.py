@@ -26,7 +26,7 @@ from docx import Document
 from docx.shared import Pt, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-SRC_DOCX = "attached_assets/DNA_Metilasyon_Saatleriyle_Bağımlılık_1777114079284.docx"
+SRC_DOCX = "manuscript/DNA_Metilasyon_Saatleriyle_Bagimlilik.docx"
 OUT_DIR = "figures/output/submission_package_EN"
 os.makedirs(OUT_DIR, exist_ok=True)
 

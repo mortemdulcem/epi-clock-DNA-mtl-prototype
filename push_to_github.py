@@ -1,6 +1,6 @@
 """
 GitHub Push Script - EpiClock v4.0
-Replit GitHub entegrasyonu kullanarak dosyalari push eder
+Ortam degiskeninden alinan GitHub belirteci ile dosyalari push eder
 """
 
 import os
@@ -13,24 +13,24 @@ REPO_OWNER = "mortemdulcem"
 REPO_NAME = "epi-clock-DNA-mtl-prototype"
 
 def get_github_token():
-    """Replit GitHub connector'dan token al"""
-    hostname = os.environ.get("REPLIT_CONNECTORS_HOSTNAME")
+    """GitHub belirtecini ortam degiskeninden al"""
+    hostname = os.environ.get("GIT_CONNECTOR_HOST")
     
     repl_identity = os.environ.get("REPL_IDENTITY")
     web_repl_renewal = os.environ.get("WEB_REPL_RENEWAL")
     
     if repl_identity:
-        x_replit_token = f"repl {repl_identity}"
+        auth_token = f"repl {repl_identity}"
     elif web_repl_renewal:
-        x_replit_token = f"depl {web_repl_renewal}"
+        auth_token = f"depl {web_repl_renewal}"
     else:
-        raise Exception("Replit token bulunamadi")
+        raise Exception("GitHub belirteci bulunamadi")
     
     url = f"https://{hostname}/api/v2/connection?include_secrets=true&connector_names=github"
     
     response = requests.get(url, headers={
         "Accept": "application/json",
-        "X_REPLIT_TOKEN": x_replit_token
+        "X_AUTH_TOKEN": auth_token
     })
     
     data = response.json()
@@ -63,7 +63,7 @@ def get_files_to_push():
         "modules/universal_pharmacology_database.py",
         "modules/deep_learning_methylation.py",
         "app.py",
-        "replit.md",
+        "notes.md",
         "requirements.txt",
         "pyproject.toml",
     ]

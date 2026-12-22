@@ -2,7 +2,11 @@ import numpy as np, pandas as pd, csv, json, sys
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 import run2, calib
-U='/mnt/user-data/uploads/Downloads/em11445p/'
+
+import os
+DATA_DIR = os.environ.get("EPICLOCK_DATA_DIR", "data/emtab11445")
+
+U = DATA_DIR.rstrip('/') + '/'
 ids=[];V=[]
 for i in range(11):
     f=f'{U}ck_{i:03d}'
@@ -13,8 +17,8 @@ keep=np.char.startswith(ids.astype(str),'cg')
 V=V[keep]; ids=ids[keep]
 print('matrix',V.shape,flush=True)
 # ---- meta
-hdr=open('/home/claude/emtab/s11445.txt').readline().rstrip('\n').split('\t')[1:]
-rows=list(csv.reader(open('/home/claude/emtab/E-MTAB-11445.sdrf'),delimiter='\t')); h=rows[0]
+hdr=open(os.path.join(DATA_DIR, 's11445.txt')).readline().rstrip('\n').split('\t')[1:]
+rows=list(csv.reader(open(os.path.join(DATA_DIR, 'E-MTAB-11445.sdrf')),delimiter='\t')); h=rows[0]
 ix={n:i for i,n in enumerate(h)}
 meta={r[ix['Source Name']]:r for r in rows[1:]}
 smk=[meta[c][ix['characteristics[smoking]']].strip() for c in hdr]

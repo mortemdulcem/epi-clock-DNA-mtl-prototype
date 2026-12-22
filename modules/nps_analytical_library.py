@@ -17,7 +17,7 @@ BİLİMSEL DÜRÜSTLÜK (Zero-Hallucination)
    kuralları) doğrudan kullanıcının sağladığı kaynak dokümandan
    alınmıştır:
    "Bilinmeyen NPS Türevlerinin LC-MS/MS ve GC-MS ile Analizi İçin
-   Referans Kütüphanesi Hazırlama Süreci" (attached_assets, 2026).
+   Referans Kütüphanesi Hazırlama Süreci" (dahili belge, 2026).
    Bu metni `SOURCE_DOC` olarak attribute ediyoruz.
 
 2. HESAPLANAN VERİ: Bir bileşiğin öncü/addukt m/z değerleri molekül
@@ -41,7 +41,7 @@ SOURCE_DOC = (
     "Bilinmeyen NPS Türevlerinin LC-MS/MS ve GC-MS ile Analizi İçin "
     "Referans Kütüphanesi Hazırlama Süreci (kullanıcı sağladı, 2026)"
 )
-# Reprodüklenebilirlik/denetlenebilirlik (replit.md kural #6): kaynak
+# Reprodüklenebilirlik/denetlenebilirlik kuralı: kaynak
 # dokümanın tam dosya adı ve SHA-256 özeti. Katalog/çerçeve sabitleri bu
 # dosyadan kopyalanmıştır; özet sayesinde kaynak değişmediği doğrulanabilir.
 SOURCE_DOC_FILE = (

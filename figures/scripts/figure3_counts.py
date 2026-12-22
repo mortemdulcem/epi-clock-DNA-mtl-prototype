@@ -23,6 +23,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import os
+FIG_DIR = os.environ.get("EPICLOCK_FIG_DIR", "figures/output")
+os.makedirs(FIG_DIR, exist_ok=True)
+
+
 plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 7,
                      "axes.spines.top": False, "axes.spines.right": False})
 
@@ -64,7 +69,7 @@ ax.legend(h, list(PAL), loc="lower right", frameon=False, fontsize=5.8,
           title="Substance class", title_fontsize=6.2, labelspacing=0.25,
           handlelength=1.2, handleheight=0.8)
 fig.tight_layout(pad=0.3)
-fig.savefig("/home/claude/ny/figs/F_counts.png", dpi=400)
-fig.savefig("/home/claude/ny/figs/F_counts.tif", dpi=600)
+fig.savefig(os.path.join(FIG_DIR, "F_counts.png"), dpi=400)
+fig.savefig(os.path.join(FIG_DIR, "F_counts.tif"), dpi=600)
 print("kontrast:", len(R), "| kalibre:", (R.calib == "Yes").sum())
 print("ok 6.53x5.05 inc")
